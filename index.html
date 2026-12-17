@@ -1,0 +1,3512 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Diwan Coffee</title>
+  <meta name="theme-color" content="#0A2B20" id="meta-theme" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Ethiopic:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --surface: #F2EFEA;
+      --ink: #121513;
+      --ink-2: #58615C;
+      --ink-3: #8F9792;
+      --brand: #0F3D2E;
+      --brand-soft: rgba(15, 61, 46, 0.09);
+      --brand-shadow: rgba(15, 61, 46, 0.22);
+      --hdr-grad: linear-gradient(135deg, #0A2B20 0%, #144D3A 58%, #0C3226 100%);
+      --gold: #C89643;
+      --gold-bright: #E6B765;
+      --gold-soft: rgba(200, 150, 67, 0.14);
+      --coral: #D94E34;
+      --coral-soft: rgba(217, 78, 52, 0.11);
+      --ok: #15803D;
+      --ok-soft: rgba(21, 128, 61, 0.12);
+      --nav-bg: #FFFFFF;
+      --card-line: transparent;
+      --shadow-xs: 0 2px 8px rgba(18, 21, 19, 0.04);
+      --shadow-sm: 0 4px 14px rgba(18, 21, 19, 0.06);
+      --shadow-md: 0 8px 22px rgba(15, 61, 46, 0.14);
+      --shadow-lg: 0 12px 30px rgba(18, 21, 19, 0.16);
+
+      --tint-crepe: linear-gradient(145deg, #FFF5E7 0%, #FBE2C2 100%);
+      --tint-lokma: linear-gradient(145deg, #EAF6EE 0%, #CEEBD7 100%);
+      --tint-coffee: linear-gradient(145deg, #F4EFE9 0%, #E5DBD0 100%);
+      --tint-juice: linear-gradient(145deg, #FDEEF2 0%, #F9D4DF 100%);
+      --tint-crepe-ink: #9A5518;
+      --tint-lokma-ink: #14633B;
+      --tint-coffee-ink: #523A28;
+      --tint-juice-ink: #B32852;
+    }
+
+    [data-theme="dark"] {
+      --bg: #000000;
+      --card: #050505;
+      --surface: #0C0C0C;
+      --ink: #FFFFFF;
+      --ink-2: #A0A0A0;
+      --ink-3: #606060;
+      --brand: #18A568;
+      --brand-soft: rgba(24, 165, 104, 0.16);
+      --brand-shadow: rgba(0, 0, 0, 0.90);
+      --hdr-grad: #000000;
+      --gold: #E8BA66;
+      --gold-bright: #F4CE83;
+      --gold-soft: rgba(232, 186, 102, 0.15);
+      --coral: #F87171;
+      --coral-soft: rgba(248, 113, 113, 0.16);
+      --ok: #34D399;
+      --ok-soft: rgba(52, 211, 153, 0.16);
+      --nav-bg: #050505;
+      --card-line: #151515;
+      --shadow-xs: none;
+      --shadow-sm: none;
+      --shadow-md: none;
+      --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.95);
+
+      --tint-crepe: #0B0805;
+      --tint-lokma: #050C08;
+      --tint-coffee: #090807;
+      --tint-juice: #0D0609;
+      --tint-crepe-ink: #F2B572;
+      --tint-lokma-ink: #5EE09B;
+      --tint-coffee-ink: #D8C1AE;
+      --tint-juice-ink: #F88BAE;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-family: "Plus Jakarta Sans", "Noto Sans Ethiopic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 98px;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { border: none; background: none; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    .serif { font-family: "Fraunces", "Noto Sans Ethiopic", Georgia, serif; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ============================================================
+       CURVED TOP HEADER (FAST & GPU-LIGHT)
+    ============================================================ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--hdr-grad);
+      color: #FFFFFF;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 10px;
+    }
+
+    [data-theme="dark"] .topbar {
+      border-bottom: 1px solid #161616;
+    }
+
+    .topbar-row {
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-btn {
+      font-family: "Fraunces", "Noto Sans Ethiopic", Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .brand-gem {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--gold-bright);
+      transform: rotate(45deg);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .desk-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.10);
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .dnav-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.80);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dnav-btn.active {
+      background: var(--gold-bright);
+      color: #0B2D22;
+    }
+
+    .badge-num {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--coral);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-num.show { display: inline-flex; }
+
+    .hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .ico-btn {
+      width: 37px;
+      height: 37px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      position: relative;
+    }
+
+    [data-theme="dark"] .ico-btn {
+      background: #0D0D0D;
+      border: 1px solid #1C1C1C;
+    }
+
+    .ico-btn:active { transform: scale(0.92); }
+
+    .ico-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--gold-bright);
+      color: #0B2D22;
+      font-size: 9px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ico-badge.show { display: inline-flex; }
+
+    /* ============================================================
+       SEARCH BAR
+    ============================================================ */
+    .search-box {
+      position: relative;
+      margin: 4px 0 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 46px;
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--ink);
+      padding: 0 40px 0 42px;
+      font-size: 13.5px;
+      font-weight: 500;
+      border: 1px solid var(--card-line);
+      box-shadow: var(--shadow-xs);
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--brand); }
+    .search-input::placeholder { color: var(--ink-3); }
+
+    .search-ico {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-3);
+      display: flex;
+      pointer-events: none;
+    }
+
+    .search-clr {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 11px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clr.show { display: inline-flex; }
+
+    /* ============================================================
+       HERO BANNER (100% CRYSTAL CLEAR PHOTO — ZERO DARK OVERLAY/BLUR)
+    ============================================================ */
+    .hero-card {
+      position: relative;
+      border-radius: 26px;
+      min-height: 176px;
+      padding: 22px 20px 20px;
+      background: var(--hdr-grad);
+      color: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      border: 1px solid var(--card-line);
+      box-shadow: var(--shadow-md);
+    }
+
+    [data-theme="dark"] .hero-card { background: #040404; }
+
+    .hero-card.has-photo {
+      background: transparent;
+      aspect-ratio: 16 / 9;
+      min-height: 184px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: none;
+      opacity: 1;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 84%;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 61, 46, 0.85);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: "Fraunces", "Noto Sans Ethiopic", Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #FFFFFF;
+    }
+
+    .hero-card.has-photo .hero-title,
+    .hero-card.has-photo .hero-sub {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-bright);
+    }
+
+    .hero-sub {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.90);
+      margin-top: 6px;
+      max-width: 330px;
+    }
+
+    .hero-foot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 14px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--gold-bright);
+      color: #0D261D;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: auto;
+    }
+
+    .h-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.48);
+    }
+
+    .h-dot.active { width: 20px; background: var(--gold-bright); }
+
+    /* ============================================================
+       CATEGORY PILLS & 2-COLUMN PRODUCT GRID
+    ============================================================ */
+    .cat-rail {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 16px 0 14px;
+    }
+
+    .cat-pill {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid var(--card-line);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .cat-pill.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .sec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      font-family: "Fraunces", "Noto Sans Ethiopic", Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 11px;
+      font-weight: 800;
+      margin-left: 7px;
+      vertical-align: middle;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .p-card {
+      background: var(--card);
+      border: 1px solid var(--card-line);
+      border-radius: 22px;
+      padding: 8px 8px 12px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      min-width: 0;
+      contain: layout style;
+    }
+
+    .p-card:active { transform: scale(0.98); }
+
+    .p-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .p-media.t-crepe  { background: var(--tint-crepe); color: var(--tint-crepe-ink); }
+    .p-media.t-lokma  { background: var(--tint-lokma); color: var(--tint-lokma-ink); }
+    .p-media.t-coffee { background: var(--tint-coffee); color: var(--tint-coffee-ink); }
+    .p-media.t-juice  { background: var(--tint-juice); color: var(--tint-juice-ink); }
+    .p-media.has-img  { background: transparent; }
+
+    .p-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: none;
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .p-art {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      opacity: 0.9;
+    }
+
+    .p-art-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+
+    .p-badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      z-index: 2;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(10, 43, 32, 0.92);
+      color: var(--gold-bright);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .p-badge.hot { background: #D94E34; color: #FFFFFF; }
+
+    .p-fav {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      z-index: 2;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: #121513;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    [data-theme="dark"] .p-fav { background: rgba(0, 0, 0, 0.86); color: #FFFFFF; }
+    .p-fav.liked { background: var(--coral); color: #FFFFFF; }
+
+    .p-body { padding: 0 5px; flex: 1; display: flex; flex-direction: column; }
+
+    .p-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.28;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 34px;
+    }
+
+    .p-time {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin-top: 2px;
+      min-height: 15px;
+    }
+
+    .p-foot {
+      margin-top: auto;
+      padding-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .p-price {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .p-add {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .p-add:active { transform: scale(0.90); }
+
+    .stepper {
+      height: 34px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .st-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ============================================================
+       FLOATING LIVE CART BAR
+    ============================================================ */
+    .live-cart-pill {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 84px;
+      z-index: 88;
+      max-width: 480px;
+      margin: 0 auto;
+      height: 52px;
+      padding: 0 18px;
+      border-radius: 18px;
+      background: var(--brand);
+      color: #FFFFFF;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+    }
+
+    .live-cart-pill.show { display: flex; }
+
+    /* ============================================================
+       TABS, PAGE HEADS, CARDS, INPUTS & BUTTONS
+    ============================================================ */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0 14px;
+    }
+
+    .page-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .page-title {
+      font-family: "Fraunces", "Noto Sans Ethiopic", Georgia, serif;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .surface-card {
+      background: var(--card);
+      border: 1px solid var(--card-line);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .empty-state {
+      background: var(--card);
+      border: 1px solid var(--card-line);
+      border-radius: 24px;
+      padding: 40px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .empty-ico {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 50px;
+      padding: 0 24px;
+      border-radius: 16px;
+      background: var(--brand);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px var(--brand-shadow);
+    }
+
+    .btn-main:active { transform: scale(0.98); }
+    .btn-main.full { width: 100%; }
+
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 46px;
+      padding: 0 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-soft.full { width: 100%; }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .chip.brand { background: var(--brand-soft); color: var(--brand); }
+    .chip.gold { background: var(--gold-soft); color: var(--gold); }
+    .chip.danger { background: var(--coral-soft); color: var(--coral); }
+
+    .field { margin-bottom: 12px; }
+
+    .field-lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin-bottom: 5px;
+    }
+
+    .field-in {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--card-line);
+      outline: none;
+    }
+
+    .field-in:focus { border-color: var(--brand); background: var(--card); }
+    textarea.field-in { height: auto; padding: 11px 14px; }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .color-pick-box {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .color-pick-box input[type="color"] {
+      width: 100%;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      height: 38px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--card-line);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* CART, PAYMENT & PROMINENT ATTACH SCREENSHOT DROPZONE */
+    .cart-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .cart-row + .cart-row { border-top: 1px solid var(--surface); }
+
+    .cart-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-thumb.t-crepe  { background: var(--tint-crepe); color: var(--tint-crepe-ink); }
+    .cart-thumb.t-lokma  { background: var(--tint-lokma); color: var(--tint-lokma-ink); }
+    .cart-thumb.t-coffee { background: var(--tint-coffee); color: var(--tint-coffee-ink); }
+    .cart-thumb.t-juice  { background: var(--tint-juice); color: var(--tint-juice-ink); }
+    .cart-thumb img { width: 100%; height: 100%; object-fit: cover; filter: none; }
+
+    .pay-box {
+      background: var(--bg);
+      border: 1px solid var(--card-line);
+      border-radius: 18px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .pay-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--card-line);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .upload-zone {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px dashed var(--brand);
+      background: var(--brand-soft);
+      cursor: pointer;
+    }
+
+    .upload-zone:active { transform: scale(0.99); }
+
+    .upload-plus {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--brand);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px var(--brand-shadow);
+    }
+
+    .offline-alert {
+      display: none;
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--coral-soft);
+      color: var(--coral);
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .offline-alert.show { display: block; }
+
+    /* ORDERS PROGRESS */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .status-pill.ready, .status-pill.delivered {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .prog-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 16px 0 8px;
+    }
+
+    .prog-step {
+      padding: 9px 4px;
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink-3);
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .prog-step.done {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    /* PROFILE CARD & LEGAL FOOTER */
+    .prof-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 22px 20px;
+      background: var(--hdr-grad);
+      color: #FFFFFF;
+      margin-bottom: 14px;
+      overflow: hidden;
+      border: 1px solid var(--card-line);
+      box-shadow: var(--shadow-md);
+    }
+
+    [data-theme="dark"] .prof-card { background: #040404; }
+
+    .owner-hit {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 84px;
+      background: transparent;
+      z-index: 4;
+    }
+
+    .list-card {
+      background: var(--card);
+      border: 1px solid var(--card-line);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .list-row {
+      width: 100%;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .list-row + .list-row { border-top: 1px solid var(--surface); }
+
+    .toggle {
+      width: 48px;
+      height: 27px;
+      border-radius: 999px;
+      background: var(--surface);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .toggle.on { background: var(--brand); }
+
+    .toggle-dot {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.18s ease;
+    }
+
+    .toggle.on .toggle-dot { transform: translateX(21px); }
+
+    .legal-foot {
+      margin-top: 14px;
+      padding: 10px 4px 6px;
+      text-align: center;
+    }
+
+    .legal-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .legal-btn {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--card-line);
+    }
+
+    .legal-copy {
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    /* ============================================================
+       FLOATING 4-TAB BOTTOM BAR WITH FULL BRAND ACTIVE PILL
+    ============================================================ */
+    .bottom-nav-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      z-index: 95;
+      padding: 0 14px;
+      pointer-events: none;
+    }
+
+    .bottom-nav {
+      pointer-events: auto;
+      max-width: 440px;
+      margin: 0 auto;
+      height: 64px;
+      background: var(--nav-bg);
+      border: 1px solid var(--card-line);
+      border-radius: 999px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .bnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      height: 54px;
+      border-radius: 999px;
+      color: var(--ink-2);
+      font-size: 10.5px;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .bnav-btn:active { transform: scale(0.95); }
+
+    .bnav-btn.active {
+      background: var(--brand);
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    .bnav-badge {
+      position: absolute;
+      top: 5px;
+      right: calc(50% - 21px);
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--coral);
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bnav-btn.active .bnav-badge {
+      background: var(--gold-bright);
+      color: #0B2D22;
+    }
+
+    .bnav-badge.show { display: inline-flex; }
+
+    /* OWNER BAR, QR, MODAL & TOAST */
+    .owner-bar {
+      position: fixed;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      z-index: 250;
+      background: #060606;
+      color: #FFFFFF;
+      border: 1px solid var(--brand);
+      border-radius: 999px;
+      padding: 5px 8px;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      box-shadow: var(--shadow-lg);
+      max-width: 96vw;
+      overflow-x: auto;
+    }
+
+    .owner-bar.show { display: flex; }
+
+    .o-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .o-btn.gold { background: var(--gold-bright); color: #0B2D22; }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .qr-card {
+      background: #FFFFFF;
+      color: #121513;
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .qr-card img { width: 120px; height: 120px; border-radius: 8px; }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.76);
+      z-index: 180;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      background: var(--card);
+      border-top: 1px solid var(--card-line);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--surface);
+      margin: 10px auto 0;
+    }
+
+    .modal-top {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--card);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-x {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body { padding: 4px 18px 28px; }
+
+    .sec-divider {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--surface);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 90px;
+      transform: translateX(-50%) translateY(14px);
+      background: #080808;
+      color: #FFFFFF;
+      border: 1px solid var(--brand);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 260;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: var(--shadow-lg);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (min-width: 640px) {
+      .modal-bg { align-items: center; padding: 18px; }
+      .modal-box { border-radius: 26px; border: 1px solid var(--card-line); }
+      .sheet-handle { display: none; }
+      .grid-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .qr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 900px) {
+      body { padding-bottom: 36px; }
+      .desk-nav { display: inline-flex; }
+      .bottom-nav-wrap { display: none; }
+      .live-cart-pill { bottom: 20px; }
+      .grid-2 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+      .hero-card { min-height: 205px; padding: 28px 26px; }
+      .hero-card.has-photo { aspect-ratio: 21 / 8; }
+      .hero-title { font-size: 34px; }
+    }
+  </style>
+  <!-- Firebase Compat SDKs (Deferred so page opens instantly with zero lag) -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+</head>
+<body>
+
+  <div class="owner-bar" id="owner-bar">
+    <button type="button" class="o-btn gold" onclick="openSettingsModal()">Edit All</button>
+    <button type="button" class="o-btn" onclick="openQrModal()">QR Codes</button>
+    <button type="button" class="o-btn" onclick="openOwnerOrdersModal()">Live Orders</button>
+    <button type="button" class="o-btn" onclick="lockOwner()">Lock</button>
+  </div>
+
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <button type="button" class="brand-btn" onclick="switchTab('home')">
+        <span id="hdr-brand">Diwan Coffee</span><span class="brand-gem"></span>
+      </button>
+
+      <nav class="desk-nav">
+        <button type="button" class="dnav-btn active" data-nav="home" onclick="switchTab('home')" id="dnav-home">Home</button>
+        <button type="button" class="dnav-btn" data-nav="cart" onclick="switchTab('cart')">
+          <span id="dnav-cart">Cart</span>
+          <span class="badge-num" id="dnav-cart-badge">0</span>
+        </button>
+        <button type="button" class="dnav-btn" data-nav="orders" onclick="switchTab('orders')">
+          <span id="dnav-orders">Orders</span>
+          <span class="badge-num" id="dnav-orders-badge">0</span>
+        </button>
+        <button type="button" class="dnav-btn" data-nav="profile" onclick="switchTab('profile')" id="dnav-profile">Profile</button>
+      </nav>
+
+      <div class="hdr-actions">
+        <button type="button" class="ico-btn" onclick="openModePicker()" aria-label="Order Mode">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="ico-badge" id="hdr-table-badge">T1</span>
+        </button>
+        <button type="button" class="ico-btn" id="btn-lang" onclick="toggleLang()">አማ</button>
+        <button type="button" class="ico-btn" onclick="toggleTheme()" aria-label="Theme">
+          <svg id="ico-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="ico-sun" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button type="button" class="ico-btn" onclick="openWishlistModal()" aria-label="Favorites">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="ico-badge" id="hdr-wish-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="tab-panel active" id="tab-home">
+      <div class="wrap">
+        <div class="search-box">
+          <span class="search-ico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+          </span>
+          <input type="text" class="search-input" id="search-input" oninput="onSearchInput()" placeholder="Search crepes, lokma, iced latte..." autocomplete="off" />
+          <button type="button" class="search-clr" id="search-clr" onclick="clearSearch()">✕</button>
+        </div>
+
+        <div id="hero-admin" style="display:none;justify-content:flex-end;gap:6px;margin-bottom:8px;">
+          <button type="button" class="chip brand" onclick="openBannerEditor(state.cIdx)">Edit Banner</button>
+          <button type="button" class="chip" onclick="openBannerEditor(null)">+ Banner</button>
+          <button type="button" class="chip danger" onclick="deleteBanner(state.cIdx)">Delete</button>
+        </div>
+        <div id="hero-root"></div>
+
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="cat-rail no-scrollbar" id="cat-rail" style="flex:1;"></div>
+          <button type="button" class="chip brand" id="btn-add-cat" style="display:none;" onclick="openCatEditor(null)">+ Cat</button>
+        </div>
+
+        <div class="sec-row">
+          <div>
+            <span class="sec-title" id="lbl-menu">Our Menu</span>
+            <span class="sec-count" id="prod-count">0</span>
+          </div>
+          <button type="button" class="chip brand" id="btn-add-prod" style="display:none;" onclick="openProductEditor(null)">+ Add Item</button>
+        </div>
+
+        <div class="grid-2" id="products-grid"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-cart">
+      <div class="wrap">
+        <div class="page-head">
+          <div>
+            <div class="page-kicker" id="kicker-cart">YOUR SELECTION</div>
+            <h1 class="page-title" id="lbl-cart-head">Cart</h1>
+          </div>
+          <button type="button" class="chip danger" id="btn-clear-cart" style="display:none;" onclick="clearCart()">Clear</button>
+        </div>
+        <div id="cart-root"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-orders">
+      <div class="wrap">
+        <div class="page-head">
+          <div>
+            <div class="page-kicker" id="kicker-orders">LIVE TRACKING</div>
+            <h1 class="page-title" id="lbl-orders-head">Orders</h1>
+          </div>
+        </div>
+        <div class="surface-card" style="padding:12px;">
+          <div style="display:flex;gap:8px;">
+            <input type="text" class="field-in" id="track-input" oninput="renderOrders()" placeholder="DW-1042" style="text-transform:uppercase;font-weight:700;" />
+            <button type="button" class="btn-main" style="height:46px;padding:0 18px;flex-shrink:0;box-shadow:none;" onclick="renderOrders()" id="btn-track">Track</button>
+          </div>
+        </div>
+        <div id="orders-root"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-profile">
+      <div class="wrap">
+        <div class="page-head">
+          <div>
+            <div class="page-kicker" id="kicker-profile">CAFE &amp; SETTINGS</div>
+            <h1 class="page-title" id="lbl-profile-head">Profile</h1>
+          </div>
+        </div>
+        <div id="profile-root"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="live-cart-pill" id="live-cart-pill" onclick="switchTab('cart')">
+    <span style="font-size:13.5px;font-weight:700;" id="lcp-left">0 items</span>
+    <span style="font-size:14px;font-weight:800;color:var(--gold-bright);" id="lcp-right">0 ETB →</span>
+  </div>
+
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav">
+      <button type="button" class="bnav-btn active" data-nav="home" onclick="switchTab('home')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span id="bnav-home">Home</span>
+      </button>
+      <button type="button" class="bnav-btn" data-nav="cart" onclick="switchTab('cart')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="bnav-badge" id="bnav-cart-badge">0</span>
+        <span id="bnav-cart">Cart</span>
+      </button>
+      <button type="button" class="bnav-btn" data-nav="orders" onclick="switchTab('orders')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span class="bnav-badge" id="bnav-orders-badge">0</span>
+        <span id="bnav-orders">Orders</span>
+      </button>
+      <button type="button" class="bnav-btn" data-nav="profile" onclick="switchTab('profile')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+        <span id="bnav-profile">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="modal-bg" id="app-modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="sheet-handle"></div>
+      <div class="modal-top">
+        <strong id="modal-title" class="serif" style="font-size:18px;font-weight:700;">Details</strong>
+        <button type="button" class="modal-x" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // ONLY PASTE YOUR FIREBASE CONFIG JSON OBJECT RIGHT HERE (EVERYTHING ELSE IS READY!)
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      databaseURL: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    const DEFAULT_CONFIG = {
+      storeName: { en: "Diwan Coffee", am: "ዲዋን ኮፊ" },
+      location: { en: "Dessie Buambuha, Erikum Fit Lefit", am: "ደሴ ቧምቧ ውሃ፣ ኤሪኩም ፊት ለፊት" },
+      brandColor: "#0F3D2E",
+      darkAccentColor: "#18A568",
+      goldColor: "#E6B765",
+      siteBaseUrl: "",
+      firebaseConfigJson: "",
+      tableBotToken: "",
+      tableBotChatId: "",
+      deliveryBotToken: "",
+      deliveryBotChatId: "",
+      deliveryFee: 80,
+      freeDeliveryMin: 1000,
+      accountName: "Diwan Coffee Dessie",
+      telebirrNumber: "0950254519",
+      cbeAccount: "1000000000000",
+      phone: "0950254519",
+      openHours: { en: "Daily • 7:00 AM – 10:00 PM", am: "በየቀኑ • 1:00 ጠዋት – 4:00 ምሽት" },
+      aboutText: {
+        en: "Your daily sweet stop — signature crepes, pistachio lokma, iced lattes, layered juices, and creamy ice cream crafted fresh.",
+        am: "ዕለታዊ ጣፋጭ መዝናኛዎ — ልዩ ክሬፕ፣ ፒስታቺዮ ሎቅማ፣ አይስ ላቴ፣ ፍሬሽ ጁስ እና አይስክሬም በትኩሱ።"
+      },
+      devName: "Abudi Tech PLC",
+      devPhone: "0990120100",
+      ownerPin: "4519",
+      tableCount: 20
+    };
+
+    const DEFAULT_BANNERS = [
+      {
+        id: "b-1",
+        kicker: { en: "SIGNATURE SELECTION", am: "ልዩ ምርጫ" },
+        titleMain: { en: "Your daily", am: "ዕለታዊ ጣፋጭ" },
+        titleEm: { en: "sweet ritual.", am: "በዲዋን ኮፊ።" },
+        sub: { en: "Warm pistachio crepes, crispy lokma & chilled specialty lattes.", am: "ትኩስ ፒስታቺዮ ክሬፕ፣ ሎቅማ እና ቀዝቃዛ ላቴ።" },
+        cta: { en: "Explore Crepes", am: "ክሬፕ ይመልከቱ" },
+        catTarget: "crepes",
+        bgImage: ""
+      },
+      {
+        id: "b-2",
+        kicker: { en: "SIP • CHILL • REPEAT", am: "ቀዝቃዛ ልዩ ምርጫ" },
+        titleMain: { en: "Iced Caramel", am: "አይስድ ካራሜል" },
+        titleEm: { en: "crafted cold.", am: "ልዩ ላቴ።" },
+        sub: { en: "Velvety milk, chilled espresso & golden caramel swirl.", am: "ቀዝቃዛ ኤስፕሬሶ፣ ወተት እና ወርቃማ ካራሜል።" },
+        cta: { en: "View Coffee", am: "ቡና ይመልከቱ" },
+        catTarget: "coffee_latte",
+        bgImage: ""
+      },
+      {
+        id: "b-3",
+        kicker: { en: "TABLE QR & DELIVERY", am: "በጠረጴዛ QR እና ዴሊቨሪ" },
+        titleMain: { en: "Scan, order,", am: "ስካን አድርገው" },
+        titleEm: { en: "skip the wait.", am: "በቀጥታ ይዘዙ።" },
+        sub: { en: "Served straight to your table or delivered fresh to your door.", am: "በቀጥታ ወደ ጠረጴዛዎ ወይም በፈጣን ዴሊቨሪ።" },
+        cta: { en: "Full Menu", am: "ሙሉ ሜኑ" },
+        catTarget: "all",
+        bgImage: ""
+      }
+    ];
+
+    const DEFAULT_CATEGORIES = [
+      { id: "crepes",       icon: "crepe",  name: { en: "Crepes",            am: "ክሬፕ" } },
+      { id: "lokma_sweets", icon: "lokma",  name: { en: "Lokma & Sweets",    am: "ሎቅማ እና ጣፋጭ" } },
+      { id: "coffee_latte", icon: "coffee", name: { en: "Coffee & Latte",    am: "ቡና እና ላቴ" } },
+      { id: "juice_ice",    icon: "juice",  name: { en: "Juice & Ice Cream", am: "ጁስ እና አይስክሬም" } }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      { id: 101, category: "crepes",       badge: "Hot",  price: 320, prepTime: "12 min", icon: "crepe",  image: "", name: { en: "Special Double Crepe",     am: "ስፔሻል ደብል ክሬፕ" },      desc: { en: "Double-layered warm crepe topped with rich chocolate, cream & sweet drizzle.", am: "ባለ ሁለት ንብርብር ትኩስ ክሬፕ ከቸኮሌት፣ ክሬም እና ልዩ ጣፋጭ ጋር።" } },
+      { id: 102, category: "crepes",       badge: "New",  price: 290, prepTime: "10 min", icon: "crepe",  image: "", name: { en: "Biscoff Crepe",            am: "ቢስኮፍ ክሬፕ" },           desc: { en: "Warm folded crepe drizzled with melted Lotus Biscoff spread & crumble.", am: "ትኩስ ክሬፕ ከቀለጠ ቢስኮፍ ሶስ እና የተፈጨ ብስኩት ጋር።" } },
+      { id: 103, category: "crepes",       badge: "",     price: 280, prepTime: "10 min", icon: "crepe",  image: "", name: { en: "Strawberry Roll Crepe",    am: "ስትሮውበሪ ሮል ክሬፕ" },      desc: { en: "Soft rolled crepe filled with sweet strawberry flavor & silky cream.", am: "የተጠቀለለ ለስላሳ ክሬፕ ከስትሮውበሪ እና ክሬም ጋር።" } },
+      { id: 104, category: "crepes",       badge: "Best", price: 310, prepTime: "10 min", icon: "crepe",  image: "", name: { en: "Pistachio Crepe",          am: "ፒስታቺዮ ክሬፕ" },          desc: { en: "Golden crepe finished with creamy pistachio sauce & roasted green nuts.", am: "ትኩስ ክሬፕ ከፒስታቺዮ ሶስ እና ከተቆላ ፍሬ ጋር።" } },
+      { id: 105, category: "crepes",       badge: "",     price: 270, prepTime: "10 min", icon: "crepe",  image: "", name: { en: "Chocolate Triangle Crepe", am: "ቸኮሌት ትራያንግል ክሬፕ" },  desc: { en: "Crisp-edged triangle crepe filled with smooth melted dark chocolate.", am: "በትራያንግል ቅርጽ የተዘጋጀ ክሬፕ ከጣፋጭ ቸኮሌት ጋር።" } },
+      { id: 106, category: "lokma_sweets", badge: "Hot",  price: 260, prepTime: "8 min",  icon: "lokma",  image: "", name: { en: "Lokma Kebab",              am: "ሎቅማ ከባብ" },             desc: { en: "Golden crispy lokma bites served skewer-style with rich dipping sauces.", am: "በከባብ መልክ የቀረበ ጣፋጭ ሎቅማ ከልዩ ሶስ ጋር።" } },
+      { id: 107, category: "lokma_sweets", badge: "Best", price: 300, prepTime: "8 min",  icon: "lokma",  image: "", name: { en: "Pistachio Lokma Bowl",     am: "ፒስታቺዮ ሎቅማ ቦውል" },     desc: { en: "Crispy golden lokma served in a bowl coated with creamy pistachio.", am: "በሳህን የቀረበ ጣፋጭ ሎቅማ ከፒስታቺዮ ክሬም ጋር።" } },
+      { id: 108, category: "coffee_latte", badge: "",     price: 180, prepTime: "5 min",  icon: "coffee", image: "", name: { en: "Ice Latte",                am: "አይስ ላቴ" },              desc: { en: "Cool & refreshing chilled espresso over velvety cold milk & ice.", am: "ቀዝቃዛ ኤስፕሬሶ ከቀዝቃዛ ወተት እና በረዶ ጋር።" } },
+      { id: 109, category: "coffee_latte", badge: "New",  price: 220, prepTime: "6 min",  icon: "coffee", image: "", name: { en: "Extra Size Ice Latte",     am: "ኤክስትራ ሳይዝ አይስ ላቴ" },  desc: { en: "Large-sized iced latte for extra chill and bold coffee flavor.", am: "ትልቅ መጠን ያለው ቀዝቃዛ አይስ ላቴ።" } },
+      { id: 110, category: "coffee_latte", badge: "Best", price: 210, prepTime: "6 min",  icon: "coffee", image: "", name: { en: "Iced Caramel Latte",       am: "አይስድ ካራሜል ላቴ" },      desc: { en: "Smooth iced latte swirled with sweet golden caramel syrup.", am: "ቀዝቃዛ ላቴ ከጣፋጭ ካራሜል ጋር ተቀላቅሎ።" } },
+      { id: 111, category: "juice_ice",    badge: "",     price: 200, prepTime: "7 min",  icon: "juice",  image: "", name: { en: "Fresh Layered Juice",      am: "ፍሬሽ ሌየርድ ጁስ" },       desc: { en: "100% natural colorful multi-layered fresh fruit juice.", am: "በንብርብር የተዘጋጀ ትኩስ የተፈጥሮ ፍራፍሬ ጁስ።" } },
+      { id: 112, category: "juice_ice",    badge: "",     price: 190, prepTime: "5 min",  icon: "juice",  image: "", name: { en: "Diwan Creamy Ice Cream",   am: "ዲዋን ክሪሚ አይስክሬም" },    desc: { en: "Rich, silky and creamy Diwan signature ice cream.", am: "ለስላሳ እና ጣፋጭ የዲዋን ልዩ አይስክሬም።" } }
+    ];
+
+    const I18N = {
+      en: {
+        langBtn: "አማ",
+        home: "Home", cart: "Cart", orders: "Orders", profile: "Profile",
+        all: "All", menu: "Our Menu", searchPh: "Search crepes, lokma, iced latte...",
+        kickerCart: "YOUR SELECTION", kickerOrders: "LIVE TRACKING", kickerProfile: "CAFE & SETTINGS",
+        item: "item", items: "items", clear: "Clear",
+        emptyCart: "Your cart is empty", emptyCartSub: "Pick your favorite crepes, lokma, or drinks to start an order.",
+        browseMenu: "Browse Menu",
+        inside: "Inside Cafe", delivery: "Delivery", tableLbl: "Table #",
+        fullName: "Your Name", phone: "Phone Number", address: "Delivery Location",
+        note: "Order Note (optional)", notePh: "e.g. Less sugar, extra pistachio...",
+        payTitle: "Payment Accounts (Delivery)",
+        attachShot: "Attach Payment Screenshot",
+        attachSub: "Tap + to upload Telebirr or CBE receipt",
+        remove: "Remove",
+        copy: "Copy", copied: "Copied",
+        subtotal: "Subtotal", deliveryFee: "Delivery Fee", total: "Total", free: "Free",
+        checkout: "Confirm & Send Order",
+        sending: "Sending Order...",
+        orderOffline: "Order Offline — No internet connection. Please connect to Wi-Fi or mobile data and try again.",
+        sendFailed: "Order Offline — Could not reach the cafe counter. Please check your connection and try again.",
+        track: "Track",
+        noOrders: "No orders yet", noOrdersSub: "Orders you place will appear here for live status tracking.",
+        notFound: "Order ID not found.",
+        stPending: "Received", stPreparing: "Preparing", stReady: "Ready", stDelivered: "Done",
+        language: "Language / ቋንቋ",
+        darkMode: "Dark Mode", darkSub: "Light Mode / Pure Pitch Black",
+        favorites: "Favorites", saved: "saved",
+        about: "About & Location", callUs: "Call Us",
+        devBy: "Developed by",
+        privacy: "Privacy Policy", terms: "Order Rules & Terms",
+        addToCart: "Add to Cart", orderNow: "Order Now", added: "Added to cart",
+        fillReq: "Enter your name & phone number", fillAddr: "Enter your delivery location",
+        orderSent: "Order confirmed! ID: "
+      },
+      am: {
+        langBtn: "EN",
+        home: "መነሻ", cart: "ቅርጫት", orders: "ትዕዛዝ", profile: "መገለጫ",
+        all: "ሁሉም", menu: "የእኛ ሜኑ", searchPh: "ክሬፕ፣ ሎቅማ፣ አይስ ላቴ ፈልግ...",
+        kickerCart: "የመረጡት", kickerOrders: "ቀጥታ ክትትል", kickerProfile: "ካፌ እና ቅንብሮች",
+        item: "እቃ", items: "እቃዎች", clear: "አጽዳ",
+        emptyCart: "ቅርጫትዎ ባዶ ነው", emptyCartSub: "ከዲዋን ኮፊ ሜኑ የሚፈልጉትን ምርት ይምረጡ።",
+        browseMenu: "ሜኑ ክፈት",
+        inside: "በካፌ ውስጥ", delivery: "ዴሊቨሪ", tableLbl: "ጠረጴዛ #",
+        fullName: "ስምዎ", phone: "ስልክ ቁጥር", address: "የማድረሻ ቦታ",
+        note: "ተጨማሪ ማስታወሻ (አማራጭ)", notePh: "ለምሳሌ፦ ስኳር ይቀነስ...",
+        payTitle: "የክፍያ አካውንቶች (ዴሊቨሪ)",
+        attachShot: "የክፍያ ስክሪንሹት ያያይዙ",
+        attachSub: "የቴሌብር ወይም CBE ደረሰኝ ለመጫን + ይንኩ",
+        remove: "አስወግድ",
+        copy: "ኮፒ", copied: "ተቀድቷል",
+        subtotal: "የእቃዎች ድምር", deliveryFee: "የዴሊቨሪ ክፍያ", total: "ጠቅላላ ድምር", free: "ነጻ",
+        checkout: "ትዕዛዙን አረጋግጥና ላክ",
+        sending: "ትዕዛዙ እየተላከ ነው...",
+        orderOffline: "Order Offline — ኢንተርኔት የለም። እባክዎ ዳታ ወይም ዋይፋይ አብርተው እንደገና ይሞክሩ።",
+        sendFailed: "Order Offline — ትዕዛዙ አልተላከም። እባክዎ ኢንተርኔትዎን አረጋግጠው እንደገና ይሞክሩ።",
+        track: "ፈትሽ",
+        noOrders: "እስካሁን ትዕዛዝ የለም", noOrdersSub: "የሚያዙት ትዕዛዞች እዚህ ይታያሉ።",
+        notFound: "የትዕዛዝ ቁጥሩ አልተገኘም።",
+        stPending: "ደርሷል", stPreparing: "በመዘጋጀት ላይ", stReady: "ዝግጁ ነው", stDelivered: "ተጠናቋል",
+        language: "ቋንቋ / Language",
+        darkMode: "ዳርክ ሞድ", darkSub: "ብሩህ ነጭ / ሙሉ ጥቁር",
+        favorites: "የተወደዱ", saved: "የተቀመጡ",
+        about: "ስለ ካፌው እና አድራሻ", callUs: "ይደውሉልን",
+        devBy: "የተሰራው በ",
+        privacy: "የግላዊነት ፖሊሲ", terms: "የትዕዛዝ ደንቦች",
+        addToCart: "ቅርጫት ውስጥ ጨምር", orderNow: "አሁን ይዘዙ", added: "ወደ ቅርጫት ተጨምሯል",
+        fillReq: "ስምዎን እና ስልክ ቁጥርዎን ያስገቡ", fillAddr: "የማድረሻ ቦታ ያስገቡ",
+        orderSent: "ትዕዛዙ ተረጋግጧል! ቁጥር፦ "
+      }
+    };
+
+    // =========================================================================
+    // PERSISTENT STORAGE (IndexedDB + localStorage) + BUILT-IN FIREBASE ENGINE
+    // =========================================================================
+    const Store = {
+      prefix: "diwan_p6_",
+      dbName: "diwan_coffee_store_v6",
+      storeName: "kv",
+      mem: {},
+      dbPromise: null,
+      onSync: null,
+
+      openDB() {
+        if (this.dbPromise) return this.dbPromise;
+        this.dbPromise = new Promise(resolve => {
+          try {
+            if (!window.indexedDB) { resolve(null); return; }
+            const req = indexedDB.open(this.dbName, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(this.storeName)) db.createObjectStore(this.storeName);
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+        return this.dbPromise;
+      },
+
+      get(key, fb) {
+        if (this.mem[key] !== undefined) return this.mem[key];
+        try {
+          const raw = localStorage.getItem(this.prefix + key);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            this.mem[key] = parsed;
+            return parsed;
+          }
+        } catch (e) {}
+        return fb;
+      },
+
+      async set(key, val, skipCloud) {
+        this.mem[key] = val;
+        let lsOk = false;
+        try { localStorage.setItem(this.prefix + key, JSON.stringify(val)); lsOk = true; } catch (e) {}
+        let idbOk = false;
+        try {
+          const db = await this.openDB();
+          if (db) {
+            await new Promise((resolve, reject) => {
+              const tx = db.transaction(this.storeName, "readwrite");
+              tx.objectStore(this.storeName).put(val, key);
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => reject(tx.error);
+            });
+            idbOk = true;
+          }
+        } catch (e) {}
+        if (!skipCloud && typeof this.onSync === "function") {
+          try { await this.onSync(key, val); } catch (e) {}
+        }
+        return lsOk || idbOk;
+      },
+
+      async hydrateAll() {
+        const db = await this.openDB();
+        if (!db) return false;
+        const keys = ["config", "banners", "categories", "products", "orders", "cart", "wish", "lang", "theme", "login_sec"];
+        let changed = false;
+        for (const key of keys) {
+          try {
+            const val = await new Promise(resolve => {
+              const tx = db.transaction(this.storeName, "readonly");
+              const req = tx.objectStore(this.storeName).get(key);
+              req.onsuccess = () => resolve(req.result);
+              req.onerror = () => resolve(undefined);
+            });
+            if (val !== undefined) { this.mem[key] = val; changed = true; }
+          } catch (e) {}
+        }
+        return changed;
+      },
+
+      async clearAll() {
+        this.mem = {};
+        try {
+          Object.keys(localStorage).forEach(k => {
+            if (k.startsWith(this.prefix)) localStorage.removeItem(k);
+          });
+        } catch (e) {}
+        try {
+          const db = await this.openDB();
+          if (db) {
+            await new Promise(resolve => {
+              const tx = db.transaction(this.storeName, "readwrite");
+              tx.objectStore(this.storeName).clear();
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => resolve();
+            });
+          }
+        } catch (e) {}
+      }
+    };
+
+    function mergeConfig(saved) {
+      const s = saved && typeof saved === "object" ? saved : {};
+      return {
+        ...DEFAULT_CONFIG,
+        ...s,
+        storeName: { ...DEFAULT_CONFIG.storeName, ...(s.storeName || {}) },
+        location: { ...DEFAULT_CONFIG.location, ...(s.location || {}) },
+        openHours: { ...DEFAULT_CONFIG.openHours, ...(s.openHours || {}) },
+        aboutText: { ...DEFAULT_CONFIG.aboutText, ...(s.aboutText || {}) }
+      };
+    }
+
+    let CONFIG = mergeConfig(Store.get("config", null));
+    let BANNERS = Store.get("banners", DEFAULT_BANNERS);
+    let CATEGORIES = Store.get("categories", DEFAULT_CATEGORIES);
+    let PRODUCTS = Store.get("products", DEFAULT_PRODUCTS);
+
+    const state = {
+      lang: Store.get("lang", "en"),
+      theme: Store.get("theme", "light"),
+      tab: "home",
+      cat: "all",
+      search: "",
+      cart: Store.get("cart", []),
+      wishlist: Store.get("wish", []),
+      orders: Store.get("orders", []),
+      ownerUnlocked: false,
+      cIdx: 0,
+      cTimer: null,
+      orderMode: "delivery",
+      tableNumber: null,
+      qrLockedTable: false,
+      paymentScreenshot: null,
+      paymentPreviewUrl: null
+    };
+
+    (() => {
+      try {
+        const p = new URLSearchParams(window.location.search || "");
+        const tbl = parseInt(p.get("table"), 10);
+        if (!isNaN(tbl) && tbl >= 1 && tbl <= 99) {
+          state.orderMode = "table";
+          state.tableNumber = tbl;
+          state.qrLockedTable = true;
+        } else if (p.get("mode") === "delivery") {
+          state.orderMode = "delivery";
+          state.tableNumber = null;
+        }
+      } catch (e) {}
+    })();
+
+    // =========================================================================
+    // BUILT-IN FIREBASE REALTIME DATABASE + AUTH ENGINE (PLUG-AND-PLAY JSON)
+    // =========================================================================
+    let fbAuth = null, fbDb = null, fbReady = false;
+
+    function parseFirebaseJson(raw) {
+      if (!raw) return null;
+      if (typeof raw === "object") return raw.apiKey && (raw.databaseURL || raw.projectId) ? raw : null;
+      const txt = String(raw).trim();
+      if (!txt) return null;
+      try {
+        const obj = JSON.parse(txt);
+        if (obj && obj.apiKey) return obj;
+      } catch (e) {}
+      try {
+        const start = txt.indexOf("{");
+        const end = txt.lastIndexOf("}");
+        if (start !== -1 && end > start) {
+          let body = txt.slice(start, end + 1);
+          body = body.replace(/\/\/[^\n]*/g, "");
+          body = body.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
+          body = body.replace(/'/g, '"').replace(/,\s*}/g, "}");
+          const obj = JSON.parse(body);
+          if (obj && obj.apiKey) return obj;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function getActiveFirebaseConfig() {
+      if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && (FIREBASE_CONFIG.databaseURL || FIREBASE_CONFIG.projectId)) {
+        return FIREBASE_CONFIG;
+      }
+      return parseFirebaseJson(CONFIG.firebaseConfigJson);
+    }
+
+    function initFirebase() {
+      if (fbReady || typeof firebase === "undefined") return;
+      const cfg = getActiveFirebaseConfig();
+      if (!cfg) return;
+      if (!cfg.databaseURL && cfg.projectId) {
+        cfg.databaseURL = "https://" + cfg.projectId + "-default-rtdb.firebaseio.com";
+      }
+      try {
+        const app = firebase.apps && firebase.apps.length ? firebase.apps[0] : firebase.initializeApp(cfg);
+        fbAuth = app.auth();
+        fbDb = app.database();
+        fbReady = true;
+
+        Store.onSync = async (key, val) => {
+          if (!fbDb || !["config", "banners", "categories", "products", "orders"].includes(key)) return;
+          try {
+            await fbDb.ref("diwan/" + key).set(val);
+          } catch (err) {
+            showToast("Cloud sync blocked: " + (err.code || "Sign in / check rules"));
+          }
+        };
+
+        fbAuth.onAuthStateChanged(user => {
+          if (user) {
+            state.ownerUnlocked = true;
+            document.getElementById("owner-bar").classList.add("show");
+            renderAll();
+          }
+        });
+
+        fbDb.ref("diwan/config").on("value", snap => {
+          const val = snap.val();
+          if (val && typeof val === "object") {
+            CONFIG = mergeConfig(val);
+            Store.set("config", CONFIG, true);
+            renderAll();
+          }
+        });
+        fbDb.ref("diwan/banners").on("value", snap => {
+          const val = snap.val();
+          if (Array.isArray(val) && val.length) {
+            BANNERS = val;
+            Store.set("banners", BANNERS, true);
+            renderHero();
+          }
+        });
+        fbDb.ref("diwan/categories").on("value", snap => {
+          const val = snap.val();
+          if (Array.isArray(val) && val.length) {
+            CATEGORIES = val;
+            Store.set("categories", CATEGORIES, true);
+            renderCategories();
+          }
+        });
+        fbDb.ref("diwan/products").on("value", snap => {
+          const val = snap.val();
+          if (Array.isArray(val) && val.length) {
+            PRODUCTS = val;
+            Store.set("products", PRODUCTS, true);
+            renderProducts();
+          }
+        });
+        fbDb.ref("diwan/orders").on("value", snap => {
+          const val = snap.val();
+          if (Array.isArray(val)) {
+            state.orders = val.filter(Boolean);
+            Store.set("orders", state.orders, true);
+            updateBadges();
+            if (state.tab === "orders") renderOrders();
+          }
+        });
+      } catch (e) {
+        fbReady = false;
+      }
+    }
+
+    async function pushAllToCloud() {
+      initFirebase();
+      if (!fbDb) { showToast("Paste valid Firebase Config JSON first"); return; }
+      try {
+        await fbDb.ref("diwan").set({
+          config: CONFIG,
+          banners: BANNERS,
+          categories: CATEGORIES,
+          products: PRODUCTS,
+          orders: state.orders
+        });
+        showToast("Synced all store data to Firebase!");
+      } catch (err) {
+        showToast("Sync error: " + (err.code || "Sign in / check rules"));
+      }
+    }
+
+    function t(k) { return (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k; }
+    function lv(obj, fb) {
+      if (!obj) return fb || "";
+      if (typeof obj === "string") return obj;
+      return obj[state.lang] || obj.en || obj.am || fb || "";
+    }
+    function etb(n) { return Number(n || 0).toLocaleString("en-US") + " ETB"; }
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function hexToRgb(hex) {
+      const m = String(hex || "").replace("#", "").match(/^([0-9a-f]{6})$/i);
+      if (!m) return [15, 61, 46];
+      const n = parseInt(m[1], 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+
+    function shiftHex(hex, factor) {
+      const [r, g, b] = hexToRgb(hex);
+      const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+      const toH = v => clamp(v).toString(16).padStart(2, "0");
+      return "#" + toH(r * factor) + toH(g * factor) + toH(b * factor);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function copyVal(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(t("copied") + ": " + text);
+    }
+
+    function cartQty(id) {
+      const f = state.cart.find(c => c.id === id);
+      return f ? f.qty : 0;
+    }
+
+    function tintClass(icon) {
+      return ["crepe", "lokma", "coffee", "juice"].includes(icon) ? "t-" + icon : "t-coffee";
+    }
+
+    function emblemSvg(icon, size) {
+      const s = size || 34;
+      const map = {
+        crepe: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l8-11 8 11H4z"/><path d="M7.5 13c2 .8 4-.8 6 0s2.5-.6 3.5-.8"/><path d="M5 17c0 1.6 3.2 2.5 7 2.5s7-.9 7-2.5"/></svg>`,
+        lokma: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><circle cx="9" cy="8.5" r=".7" fill="currentColor"/><circle cx="15" cy="9" r=".7" fill="currentColor"/><circle cx="14.5" cy="15" r=".7" fill="currentColor"/></svg>`,
+        coffee: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h15v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8z"/><path d="M7 2.5v2.5M11 2v3M15 2.5v2.5"/></svg>`,
+        juice: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.5 13a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8L6 7z"/><path d="M6.8 13h10.4"/><path d="M12 7l2-5h3"/></svg>`
+      };
+      return map[icon] || map.coffee;
+    }
+
+    function catShortLabel(catId) {
+      const c = CATEGORIES.find(x => x.id === catId);
+      return c ? lv(c.name) : "Diwan";
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      const isDark = state.theme === "dark";
+      root.setAttribute("data-theme", state.theme);
+
+      const lightBrand = CONFIG.brandColor || "#0F3D2E";
+      const darkBrand = CONFIG.darkAccentColor || "#18A568";
+      const gold = CONFIG.goldColor || "#E6B765";
+      const activeBrand = isDark ? darkBrand : lightBrand;
+      const [r, g, b] = hexToRgb(activeBrand);
+      const [gr, gg, gb] = hexToRgb(gold);
+
+      root.style.setProperty("--brand", activeBrand);
+      root.style.setProperty("--brand-soft", `rgba(${r}, ${g}, ${b}, ${isDark ? 0.16 : 0.09})`);
+      root.style.setProperty("--brand-shadow", isDark ? "rgba(0, 0, 0, 0.90)" : `rgba(${r}, ${g}, ${b}, 0.22)`);
+      root.style.setProperty("--gold", isDark ? gold : shiftHex(gold, 0.86));
+      root.style.setProperty("--gold-bright", gold);
+      root.style.setProperty("--gold-soft", `rgba(${gr}, ${gg}, ${gb}, 0.15)`);
+
+      if (isDark) {
+        root.style.setProperty("--hdr-grad", "#000000");
+      } else {
+        const d1 = shiftHex(lightBrand, 0.72);
+        const d2 = shiftHex(lightBrand, 1.22);
+        const d3 = shiftHex(lightBrand, 0.84);
+        root.style.setProperty("--hdr-grad", `linear-gradient(135deg, ${d1} 0%, ${d2} 58%, ${d3} 100%)`);
+      }
+
+      document.getElementById("ico-sun").style.display = isDark ? "block" : "none";
+      document.getElementById("ico-moon").style.display = isDark ? "none" : "block";
+      const meta = document.getElementById("meta-theme");
+      if (meta) meta.setAttribute("content", isDark ? "#000000" : shiftHex(lightBrand, 0.72));
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      Store.set("theme", state.theme, true);
+      applyTheme();
+      if (state.tab === "profile") renderProfile();
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === "en" ? "am" : "en";
+      Store.set("lang", state.lang, true);
+      renderAll();
+    }
+
+    function setLang(l) {
+      state.lang = l === "am" ? "am" : "en";
+      Store.set("lang", state.lang, true);
+      renderAll();
+    }
+
+    function updateModeUI() {
+      const b = document.getElementById("hdr-table-badge");
+      if (state.orderMode === "table" && state.tableNumber) {
+        b.textContent = "T" + state.tableNumber;
+        b.classList.add("show");
+      } else {
+        b.classList.remove("show");
+      }
+    }
+
+    function openModePicker() {
+      if (state.qrLockedTable && !state.ownerUnlocked) {
+        openModal(t("inside"), `<div style="text-align:center;padding:12px 0;"><strong>${t("tableLbl")}${state.tableNumber}</strong></div>`);
+        return;
+      }
+      const count = Math.min(50, Math.max(1, Number(CONFIG.tableCount || 20)));
+      const opts = Array.from({ length: count }, (_, i) =>
+        `<option value="${i + 1}" ${state.tableNumber === i + 1 ? "selected" : ""}>Table #${i + 1}</option>`
+      ).join("");
+      openModal(t("inside") + " / " + t("delivery"), `
+        <div class="field">
+          <label class="field-lbl">${t("inside")}</label>
+          <div style="display:flex;gap:8px;">
+            <select id="pick-table-num" class="field-in">${opts}</select>
+            <button type="button" class="btn-main" style="height:46px;flex-shrink:0;box-shadow:none;" onclick="setTableMode()">OK</button>
+          </div>
+        </div>
+        <button type="button" class="btn-soft full" onclick="setDeliveryMode()">${t("delivery")}</button>
+      `);
+    }
+
+    function setTableMode() {
+      const num = parseInt(document.getElementById("pick-table-num").value, 10) || 1;
+      state.orderMode = "table";
+      state.tableNumber = num;
+      updateModeUI();
+      closeModal();
+      if (state.tab === "cart") renderCart();
+      showToast(t("tableLbl") + num);
+    }
+
+    function setDeliveryMode() {
+      state.orderMode = "delivery";
+      state.tableNumber = null;
+      updateModeUI();
+      closeModal();
+      if (state.tab === "cart") renderCart();
+      showToast(t("delivery"));
+    }
+
+    function updateTexts() {
+      document.documentElement.lang = state.lang;
+      document.title = lv(CONFIG.storeName, "Diwan Coffee");
+      document.getElementById("hdr-brand").textContent = lv(CONFIG.storeName, "Diwan Coffee");
+      document.getElementById("btn-lang").textContent = t("langBtn");
+      document.getElementById("search-input").placeholder = t("searchPh");
+
+      ["home", "cart", "orders", "profile"].forEach(k => {
+        document.getElementById("dnav-" + k).textContent = t(k);
+        document.getElementById("bnav-" + k).textContent = t(k);
+      });
+
+      document.getElementById("lbl-menu").textContent = t("menu");
+      document.getElementById("kicker-cart").textContent = t("kickerCart");
+      document.getElementById("lbl-cart-head").textContent = t("cart");
+      document.getElementById("btn-clear-cart").textContent = t("clear");
+      document.getElementById("kicker-orders").textContent = t("kickerOrders");
+      document.getElementById("lbl-orders-head").textContent = t("orders");
+      document.getElementById("btn-track").textContent = t("track");
+      document.getElementById("kicker-profile").textContent = t("kickerProfile");
+      document.getElementById("lbl-profile-head").textContent = t("profile");
+      updateModeUI();
+    }
+
+    function updateBadges() {
+      const cQty = state.cart.reduce((s, i) => s + (i.qty || 0), 0);
+      const cTotal = state.cart.reduce((s, i) => {
+        const p = PRODUCTS.find(x => x.id === i.id);
+        return s + (p ? p.price * i.qty : 0);
+      }, 0);
+      const activeOrders = state.orders.filter(o => o.status !== "delivered").length;
+      const wQty = state.wishlist.length;
+
+      const wEl = document.getElementById("hdr-wish-badge");
+      wEl.textContent = wQty;
+      wEl.classList.toggle("show", wQty > 0);
+
+      ["bnav-cart-badge", "dnav-cart-badge"].forEach(id => {
+        const el = document.getElementById(id);
+        el.textContent = cQty;
+        el.classList.toggle("show", cQty > 0);
+      });
+
+      ["bnav-orders-badge", "dnav-orders-badge"].forEach(id => {
+        const el = document.getElementById(id);
+        el.textContent = activeOrders;
+        el.classList.toggle("show", activeOrders > 0);
+      });
+
+      const pill = document.getElementById("live-cart-pill");
+      pill.classList.toggle("show", cQty > 0 && state.tab === "home");
+      document.getElementById("lcp-left").textContent = cQty + " " + (cQty === 1 ? t("item") : t("items"));
+      document.getElementById("lcp-right").textContent = etb(cTotal) + " →";
+    }
+
+    function switchTab(name) {
+      state.tab = name;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+      document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("active", b.getAttribute("data-nav") === name));
+      updateBadges();
+      if (name === "cart") renderCart();
+      if (name === "orders") renderOrders();
+      if (name === "profile") renderProfile();
+      window.scrollTo(0, 0);
+    }
+
+    let searchDebounce = null;
+    function onSearchInput() {
+      state.search = document.getElementById("search-input").value || "";
+      document.getElementById("search-clr").classList.toggle("show", state.search.length > 0);
+      if (searchDebounce) clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(renderProducts, 80);
+    }
+
+    function clearSearch() {
+      document.getElementById("search-input").value = "";
+      state.search = "";
+      document.getElementById("search-clr").classList.remove("show");
+      renderProducts();
+    }
+
+    function renderHero() {
+      document.getElementById("hero-admin").style.display = state.ownerUnlocked ? "flex" : "none";
+      const root = document.getElementById("hero-root");
+      if (!BANNERS.length) { root.innerHTML = ""; return; }
+      if (state.cIdx >= BANNERS.length) state.cIdx = 0;
+
+      const b = BANNERS[state.cIdx];
+      const hasPhoto = Boolean(b.bgImage);
+      const kickerTxt = lv(b.kicker);
+      const titleMainTxt = lv(b.titleMain);
+      const titleEmTxt = lv(b.titleEm);
+      const subTxt = lv(b.sub);
+      const ctaTxt = lv(b.cta);
+
+      root.innerHTML = `
+        <div class="hero-card ${hasPhoto ? "has-photo" : ""}" onclick="onHeroClick(${state.cIdx})">
+          ${hasPhoto ? `<img class="hero-bg" src="${esc(b.bgImage)}" alt="" decoding="async" />` : ""}
+          <div class="hero-content">
+            ${kickerTxt ? `<div class="hero-tag">${esc(kickerTxt)}</div>` : ""}
+            ${(titleMainTxt || titleEmTxt) ? `<div class="hero-title">${esc(titleMainTxt)} ${titleEmTxt ? `<em>${esc(titleEmTxt)}</em>` : ""}</div>` : ""}
+            ${subTxt ? `<div class="hero-sub">${esc(subTxt)}</div>` : ""}
+          </div>
+          <div class="hero-foot">
+            ${ctaTxt ? `<span class="hero-cta">${esc(ctaTxt)} →</span>` : ""}
+            <div class="hero-dots" onclick="event.stopPropagation()">
+              ${BANNERS.map((_, i) => `<button type="button" class="h-dot ${i === state.cIdx ? "active" : ""}" onclick="goBanner(${i})" aria-label="Slide ${i + 1}"></button>`).join("")}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function onHeroClick(idx) {
+      const b = BANNERS[idx];
+      if (!b) return;
+      state.cat = b.catTarget || "all";
+      renderCategories();
+      renderProducts();
+      document.getElementById("products-grid").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function goBanner(idx) {
+      if (!BANNERS.length) return;
+      state.cIdx = ((idx % BANNERS.length) + BANNERS.length) % BANNERS.length;
+      renderHero();
+    }
+
+    function startAutoShuffle() {
+      if (state.cTimer) clearInterval(state.cTimer);
+      state.cTimer = setInterval(() => {
+        if (!document.hidden && state.tab === "home" && !state.ownerUnlocked && BANNERS.length > 1) {
+          goBanner(state.cIdx + 1);
+        }
+      }, 5000);
+    }
+
+    function renderCategories() {
+      document.getElementById("btn-add-cat").style.display = state.ownerUnlocked ? "inline-flex" : "none";
+      const allBtn = `<button type="button" class="cat-pill ${state.cat === "all" ? "active" : ""}" onclick="selectCat('all')">${t("all")}</button>`;
+      const btns = CATEGORIES.map((c, idx) => `
+        <div style="display:inline-flex;align-items:center;gap:4px;flex-shrink:0;">
+          <button type="button" class="cat-pill ${state.cat === c.id ? "active" : ""}" onclick="selectCat('${esc(c.id)}')">${esc(lv(c.name))}</button>
+          ${state.ownerUnlocked ? `
+            <button type="button" class="chip" onclick="openCatEditor(${idx})">✎</button>
+            <button type="button" class="chip danger" onclick="deleteCat(${idx})">✕</button>` : ""}
+        </div>`).join("");
+      document.getElementById("cat-rail").innerHTML = allBtn + btns;
+    }
+
+    function selectCat(id) {
+      state.cat = id;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      document.getElementById("btn-add-prod").style.display = state.ownerUnlocked ? "inline-flex" : "none";
+      const q = state.search.trim().toLowerCase();
+      const list = PRODUCTS.filter(p => {
+        if (state.cat !== "all" && p.category !== state.cat) return false;
+        if (!q) return true;
+        return (lv(p.name) + " " + lv(p.desc) + " " + p.category).toLowerCase().includes(q);
+      });
+
+      document.getElementById("prod-count").textContent = list.length;
+      const grid = document.getElementById("products-grid");
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div style="font-weight:700;color:var(--ink-2);">No items found</div></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const qty = cartQty(p.id);
+        const liked = state.wishlist.includes(p.id);
+        const isHot = String(p.badge || "").toLowerCase() === "hot";
+        const ctrl = qty > 0
+          ? `<div class="stepper" onclick="event.stopPropagation()">
+               <button type="button" class="st-btn" onclick="changeQty(${p.id}, -1)">−</button>
+               <span>${qty}</span>
+               <button type="button" class="st-btn" onclick="changeQty(${p.id}, 1)">+</button>
+             </div>`
+          : `<button type="button" class="p-add" onclick="event.stopPropagation();addToCart(${p.id})" aria-label="Add">
+               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+             </button>`;
+
+        return `
+          <article class="p-card" onclick="openProductDetail(${p.id})">
+            <div class="p-media ${p.image ? "has-img" : tintClass(p.icon)}">
+              ${p.badge ? `<span class="p-badge ${isHot ? "hot" : ""}">${esc(p.badge)}</span>` : ""}
+              <button type="button" class="p-fav ${liked ? "liked" : ""}" onclick="event.stopPropagation();toggleWish(${p.id})" aria-label="Favorite">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="${liked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              ${p.image
+                ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove()" />`
+                : `<div class="p-art">${emblemSvg(p.icon, 36)}<span class="p-art-tag">${esc(catShortLabel(p.category).slice(0, 11))}</span></div>`}
+            </div>
+            <div class="p-body">
+              <h3 class="p-name">${esc(lv(p.name))}</h3>
+              <div class="p-time">${esc(p.prepTime || "")}</div>
+              <div class="p-foot">
+                <span class="p-price">${etb(p.price)}</span>
+                ${ctrl}
+              </div>
+              ${state.ownerUnlocked ? `
+                <div style="display:flex;gap:5px;margin-top:8px;" onclick="event.stopPropagation()">
+                  <button type="button" class="chip" style="flex:1;" onclick="openProductEditor(${p.id})">Edit</button>
+                  <button type="button" class="chip danger" style="flex:1;" onclick="deleteProduct(${p.id})">Delete</button>
+                </div>` : ""}
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function openProductDetail(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      openModal(lv(p.name), `
+        <div class="p-media ${p.image ? "has-img" : tintClass(p.icon)}" style="aspect-ratio:16/10;margin-bottom:14px;">
+          ${p.image
+            ? `<img src="${esc(p.image)}" alt="" decoding="async" onerror="this.remove()" />`
+            : `<div class="p-art">${emblemSvg(p.icon, 48)}<span class="p-art-tag">${esc(catShortLabel(p.category))}</span></div>`}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+          <strong style="font-size:18px;">${esc(lv(p.name))}</strong>
+          <strong style="font-size:18px;color:var(--brand);white-space:nowrap;">${etb(p.price)}</strong>
+        </div>
+        ${p.prepTime ? `<div style="font-size:12px;color:var(--ink-3);margin-bottom:8px;">${esc(p.prepTime)}</div>` : ""}
+        <p style="font-size:13.5px;color:var(--ink-2);line-height:1.55;margin-bottom:18px;">${esc(lv(p.desc))}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button type="button" class="btn-soft full" onclick="addToCart(${p.id});closeModal();">${t("addToCart")}</button>
+          <button type="button" class="btn-main full" onclick="addToCart(${p.id});closeModal();switchTab('cart');">${t("orderNow")}</button>
+        </div>
+      `);
+    }
+
+    function toggleWish(id) {
+      const idx = state.wishlist.indexOf(id);
+      if (idx === -1) state.wishlist.push(id);
+      else state.wishlist.splice(idx, 1);
+      Store.set("wish", state.wishlist, true);
+      updateBadges();
+      renderProducts();
+      if (state.tab === "profile") renderProfile();
+    }
+
+    function openWishlistModal() {
+      const items = PRODUCTS.filter(p => state.wishlist.includes(p.id));
+      if (!items.length) {
+        openModal(t("favorites"), `<p style="text-align:center;padding:24px;color:var(--ink-2);">No saved items yet.</p>`);
+        return;
+      }
+      openModal(t("favorites"), items.map(p => `
+        <div class="cart-row">
+          <div class="cart-thumb ${p.image ? "" : tintClass(p.icon)}">${p.image ? `<img src="${esc(p.image)}" loading="lazy" />` : emblemSvg(p.icon, 26)}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:13.5px;font-weight:700;">${esc(lv(p.name))}</div>
+            <div style="font-size:12.5px;font-weight:800;color:var(--brand);">${etb(p.price)}</div>
+          </div>
+          <button type="button" class="p-add" onclick="addToCart(${p.id})">+</button>
+          <button type="button" class="modal-x" onclick="toggleWish(${p.id});openWishlistModal();">✕</button>
+        </div>`).join(""));
+    }
+
+    function addToCart(id) {
+      const ex = state.cart.find(c => c.id === id);
+      if (ex) ex.qty += 1;
+      else state.cart.push({ id, qty: 1 });
+      Store.set("cart", state.cart, true);
+      updateBadges();
+      renderProducts();
+      showToast(t("added"));
+    }
+
+    function changeQty(id, delta) {
+      const idx = state.cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      Store.set("cart", state.cart, true);
+      updateBadges();
+      renderProducts();
+      if (state.tab === "cart") renderCart();
+    }
+
+    function clearCart() {
+      state.cart = [];
+      Store.set("cart", state.cart, true);
+      updateBadges();
+      renderProducts();
+      renderCart();
+    }
+
+    function renderCart() {
+      const root = document.getElementById("cart-root");
+      state.cart = state.cart.filter(c => PRODUCTS.some(p => p.id === c.id));
+      document.getElementById("btn-clear-cart").style.display = state.cart.length ? "inline-flex" : "none";
+
+      if (!state.cart.length) {
+        root.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-ico">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <div class="serif" style="font-size:19px;font-weight:700;">${t("emptyCart")}</div>
+            <p style="font-size:13px;color:var(--ink-2);max-width:260px;margin:6px auto 18px;">${t("emptyCartSub")}</p>
+            <button type="button" class="btn-main" onclick="switchTab('home')">${t("browseMenu")}</button>
+          </div>`;
+        return;
+      }
+
+      let subtotal = 0;
+      const rows = state.cart.map(c => {
+        const p = PRODUCTS.find(x => x.id === c.id);
+        subtotal += p.price * c.qty;
+        return `
+          <div class="cart-row">
+            <div class="cart-thumb ${p.image ? "" : tintClass(p.icon)}">${p.image ? `<img src="${esc(p.image)}" loading="lazy" />` : emblemSvg(p.icon, 26)}</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:14px;font-weight:700;">${esc(lv(p.name))}</div>
+              <div style="font-size:13px;font-weight:800;color:var(--brand);margin-top:2px;">${etb(p.price * c.qty)}</div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="st-btn" onclick="changeQty(${p.id}, -1)">−</button>
+              <span>${c.qty}</span>
+              <button type="button" class="st-btn" onclick="changeQty(${p.id}, 1)">+</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      const isTable = state.orderMode === "table" && state.tableNumber;
+      const freeMin = Number(CONFIG.freeDeliveryMin || 0);
+      const delFee = isTable ? 0 : (freeMin > 0 && subtotal >= freeMin ? 0 : Number(CONFIG.deliveryFee || 0));
+      const total = subtotal + delFee;
+
+      root.innerHTML = `
+        <div class="surface-card">${rows}</div>
+        <div class="surface-card">
+          ${!state.qrLockedTable ? `
+            <div class="seg">
+              <button type="button" class="seg-btn ${isTable ? "active" : ""}" onclick="openModePicker()">${isTable ? (t("tableLbl") + state.tableNumber) : t("inside")}</button>
+              <button type="button" class="seg-btn ${!isTable ? "active" : ""}" onclick="setDeliveryMode()">${t("delivery")}</button>
+            </div>` : `
+            <div style="font-size:14px;font-weight:800;color:var(--brand);margin-bottom:12px;">${t("tableLbl")}${state.tableNumber}</div>`}
+
+          <div class="field"><label class="field-lbl">${t("fullName")}</label><input id="ck-name" class="field-in" placeholder="e.g. Abebe" /></div>
+          <div class="field"><label class="field-lbl">${t("phone")}</label><input id="ck-phone" type="tel" class="field-in" placeholder="09XXXXXXXX" /></div>
+          ${!isTable ? `<div class="field"><label class="field-lbl">${t("address")}</label><input id="ck-addr" class="field-in" placeholder="Dessie..." /></div>` : ""}
+          <div class="field"><label class="field-lbl">${t("note")}</label><input id="ck-note" class="field-in" placeholder="${esc(t("notePh"))}" /></div>
+
+          ${!isTable ? `
+            <div class="pay-box">
+              <div style="font-size:12px;font-weight:800;color:var(--brand);">${t("payTitle")}</div>
+              <div class="pay-item">
+                <div>
+                  <div style="font-size:10.5px;color:var(--ink-3);">Telebirr • ${esc(CONFIG.accountName)}</div>
+                  <strong style="font-size:13.5px;">${esc(CONFIG.telebirrNumber)}</strong>
+                </div>
+                <button type="button" class="chip brand" onclick="copyVal('${esc(CONFIG.telebirrNumber)}')">${t("copy")}</button>
+              </div>
+              <div class="pay-item">
+                <div>
+                  <div style="font-size:10.5px;color:var(--ink-3);">CBE • ${esc(CONFIG.accountName)}</div>
+                  <strong style="font-size:13.5px;">${esc(CONFIG.cbeAccount)}</strong>
+                </div>
+                <button type="button" class="chip brand" onclick="copyVal('${esc(CONFIG.cbeAccount)}')">${t("copy")}</button>
+              </div>
+
+              <input type="file" id="ck-screenshot" accept="image/*" style="display:none;" onchange="onScreenshotPicked(this)" />
+              <label for="ck-screenshot" class="upload-zone">
+                <div class="upload-plus">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </div>
+                <div style="min-width:0;">
+                  <div style="font-size:14px;font-weight:800;color:var(--ink);">${t("attachShot")}</div>
+                  <div style="font-size:11.5px;color:var(--ink-2);margin-top:2px;">${t("attachSub")}</div>
+                </div>
+              </label>
+
+              <div id="ck-shot-wrap" style="display:${state.paymentPreviewUrl ? "flex" : "none"};align-items:center;gap:12px;margin-top:12px;background:var(--card);padding:10px;border-radius:14px;border:1px solid var(--card-line);">
+                <img id="ck-shot-img" src="${state.paymentPreviewUrl || ""}" alt="Receipt" style="width:68px;height:68px;object-fit:cover;border-radius:10px;" />
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:12.5px;font-weight:700;color:var(--ok);">✓ Receipt attached</div>
+                  <button type="button" class="chip danger" style="margin-top:6px;" onclick="clearScreenshot()">${t("remove")}</button>
+                </div>
+              </div>
+            </div>` : ""}
+
+          <div class="offline-alert" id="ck-offline-alert"></div>
+
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-bottom:5px;">
+            <span>${t("subtotal")}</span><strong>${etb(subtotal)}</strong>
+          </div>
+          ${!isTable ? `<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-bottom:8px;">
+            <span>${t("deliveryFee")}</span><strong>${delFee === 0 ? t("free") : etb(delFee)}</strong>
+          </div>` : ""}
+          <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding-top:11px;border-top:1px solid var(--surface);margin-bottom:16px;">
+            <span>${t("total")}</span><span style="color:var(--brand);">${etb(total)}</span>
+          </div>
+          <button type="button" class="btn-main full" id="btn-submit-order" onclick="submitOrder()">${t("checkout")}</button>
+        </div>`;
+    }
+
+    function onScreenshotPicked(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (state.paymentPreviewUrl) { try { URL.revokeObjectURL(state.paymentPreviewUrl); } catch (e) {} }
+      state.paymentScreenshot = file;
+      state.paymentPreviewUrl = URL.createObjectURL(file);
+      const wrap = document.getElementById("ck-shot-wrap");
+      const img = document.getElementById("ck-shot-img");
+      if (img) img.src = state.paymentPreviewUrl;
+      if (wrap) wrap.style.display = "flex";
+    }
+
+    function clearScreenshot() {
+      state.paymentScreenshot = null;
+      if (state.paymentPreviewUrl) { try { URL.revokeObjectURL(state.paymentPreviewUrl); } catch (e) {} }
+      state.paymentPreviewUrl = null;
+      const inp = document.getElementById("ck-screenshot");
+      if (inp) inp.value = "";
+      const wrap = document.getElementById("ck-shot-wrap");
+      if (wrap) wrap.style.display = "none";
+    }
+
+    async function sendOrderToBot(token, chatId, text, photoFile) {
+      if (!token || !chatId) return { ok: true, mode: "local" };
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        return { ok: false, reason: "offline" };
+      }
+      try {
+        if (photoFile && typeof FormData !== "undefined") {
+          const fd = new FormData();
+          fd.append("chat_id", chatId);
+          fd.append("photo", photoFile);
+          fd.append("caption", String(text || "").slice(0, 1000));
+          const res = await fetch("https://api.telegram.org/bot" + encodeURIComponent(token) + "/sendPhoto", { method: "POST", body: fd });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data && data.ok) return { ok: true, mode: "bot" };
+        }
+        const res = await fetch("https://api.telegram.org/bot" + encodeURIComponent(token) + "/sendMessage", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chatId, text: text })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data && data.ok) return { ok: true, mode: "bot" };
+        return { ok: false, reason: "failed" };
+      } catch (e) {
+        return { ok: false, reason: "offline" };
+      }
+    }
+
+    async function submitOrder() {
+      const alertBox = document.getElementById("ck-offline-alert");
+      if (alertBox) { alertBox.textContent = ""; alertBox.classList.remove("show"); }
+
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        if (alertBox) { alertBox.textContent = t("orderOffline"); alertBox.classList.add("show"); }
+        showToast("Order Offline");
+        return;
+      }
+
+      const isTable = state.orderMode === "table" && state.tableNumber;
+      const name = (document.getElementById("ck-name").value || "").trim();
+      const phone = (document.getElementById("ck-phone").value || "").trim();
+      const addr = isTable ? ("Table #" + state.tableNumber) : ((document.getElementById("ck-addr").value || "").trim());
+      const note = (document.getElementById("ck-note").value || "").trim();
+
+      if (!name || !phone) { showToast(t("fillReq")); return; }
+      if (!isTable && !addr) { showToast(t("fillAddr")); return; }
+
+      const items = state.cart.map(c => {
+        const p = PRODUCTS.find(x => x.id === c.id);
+        return { name: lv(p.name), qty: c.qty, price: p.price };
+      });
+      const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const freeMin = Number(CONFIG.freeDeliveryMin || 0);
+      const delFee = isTable ? 0 : (freeMin > 0 && subtotal >= freeMin ? 0 : Number(CONFIG.deliveryFee || 0));
+      const total = subtotal + delFee;
+      const orderId = "DW-" + String(Date.now()).slice(-4);
+
+      const orderObj = {
+        id: orderId,
+        mode: isTable ? "table" : "delivery",
+        table: isTable ? state.tableNumber : null,
+        customer: name,
+        phone: phone,
+        address: addr,
+        note: note,
+        items: items,
+        subtotal: subtotal,
+        deliveryFee: delFee,
+        total: total,
+        status: "pending",
+        createdAt: Date.now(),
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      };
+
+      const itemLines = items.map(i => `• ${i.name} x${i.qty} = ${etb(i.price * i.qty)}`).join("\n");
+      const storeLabel = lv(CONFIG.storeName, "DIWAN COFFEE").toUpperCase();
+      const msg = isTable
+        ? `${storeLabel} — TABLE #${state.tableNumber}\nOrder: ${orderId}\n\n${itemLines}\n\nTotal: ${etb(total)}\nName: ${name}\nPhone: ${phone}${note ? "\nNote: " + note : ""}`
+        : `${storeLabel} — DELIVERY\nOrder: ${orderId}\n\n${itemLines}\n\nSubtotal: ${etb(subtotal)}\nDelivery: ${delFee === 0 ? "FREE" : etb(delFee)}\nTotal: ${etb(total)}\nAddress: ${addr}\nName: ${name}\nPhone: ${phone}${note ? "\nNote: " + note : ""}`;
+
+      const btn = document.getElementById("btn-submit-order");
+      if (btn) { btn.disabled = true; btn.textContent = t("sending"); }
+
+      const res = isTable
+        ? await sendOrderToBot(CONFIG.tableBotToken, CONFIG.tableBotChatId, msg, null)
+        : await sendOrderToBot(CONFIG.deliveryBotToken, CONFIG.deliveryBotChatId, msg, state.paymentScreenshot);
+
+      if (!res.ok) {
+        if (btn) { btn.disabled = false; btn.textContent = t("checkout"); }
+        if (alertBox) {
+          alertBox.textContent = res.reason === "offline" ? t("orderOffline") : t("sendFailed");
+          alertBox.classList.add("show");
+        }
+        showToast("Order Offline");
+        return;
+      }
+
+      clearScreenshot();
+      state.orders.unshift(orderObj);
+      state.cart = [];
+      await Store.set("orders", state.orders);
+      await Store.set("cart", state.cart, true);
+      updateBadges();
+      renderProducts();
+      showToast(t("orderSent") + orderId);
+      document.getElementById("track-input").value = orderId;
+      switchTab("orders");
+    }
+
+    function statusLabel(st) {
+      if (st === "preparing") return t("stPreparing");
+      if (st === "ready") return t("stReady");
+      if (st === "delivered") return t("stDelivered");
+      return t("stPending");
+    }
+
+    function renderOrders() {
+      const root = document.getElementById("orders-root");
+      const code = (document.getElementById("track-input").value || "").trim().toUpperCase();
+
+      if (!state.orders.length) {
+        root.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-ico">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            </div>
+            <div class="serif" style="font-size:19px;font-weight:700;">${t("noOrders")}</div>
+            <p style="font-size:13px;color:var(--ink-2);max-width:260px;margin:6px auto 18px;">${t("noOrdersSub")}</p>
+            <button type="button" class="btn-main" onclick="switchTab('home')">${t("browseMenu")}</button>
+          </div>`;
+        return;
+      }
+
+      const list = code ? state.orders.filter(x => x.id.toUpperCase().includes(code)) : state.orders;
+      if (!list.length) {
+        root.innerHTML = `<div class="surface-card" style="text-align:center;color:var(--coral);font-weight:700;font-size:13px;">${t("notFound")}</div>`;
+        return;
+      }
+
+      const steps = [t("stPending"), t("stPreparing"), t("stReady"), t("stDelivered")];
+      root.innerHTML = list.map(o => {
+        const idx = { pending: 0, preparing: 1, ready: 2, delivered: 3 }[o.status] || 0;
+        return `
+          <div class="surface-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <strong style="font-size:16px;">${o.id}</strong>
+                <div style="font-size:12px;color:var(--ink-3);">${o.mode === "table" ? (t("tableLbl") + o.table) : esc(o.address)} • ${esc(o.time)}</div>
+              </div>
+              <span class="status-pill ${o.status}">${statusLabel(o.status)}</span>
+            </div>
+            <div class="prog-bar">
+              ${steps.map((s, i) => `<div class="prog-step ${i <= idx ? "done" : ""}">${s}</div>`).join("")}
+            </div>
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--surface);font-size:13px;color:var(--ink-2);">
+              ${o.items.map(i => `<div>• ${esc(i.name)} × ${i.qty}</div>`).join("")}
+              <div style="margin-top:8px;font-weight:800;color:var(--ink);">${t("total")}: <span style="color:var(--brand);">${etb(o.total)}</span></div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function openLegalModal(kind) {
+      const isAm = state.lang === "am";
+      const store = esc(lv(CONFIG.storeName, "Diwan Coffee"));
+      if (kind === "privacy") {
+        openModal(t("privacy"), isAm ? `
+          <div style="font-size:13px;color:var(--ink-2);line-height:1.65;display:flex;flex-direction:column;gap:10px;">
+            <p><strong>1. የሚሰበሰብ መረጃ፦</strong> ${store} ትዕዛዝዎን ለማዘጋጀት እና ለማድረስ ብቻ ስምዎን፣ ስልክ ቁጥርዎን፣ የማድረሻ ቦታዎን እና የክፍያ ደረሰኝ ፎቶ ይጠቀማል።</p>
+            <p><strong>2. የመረጃ ጥበቃ፦</strong> የግል መረጃዎ ለሶስተኛ ወገን አይሸጥም ወይም ለማስታወቂያ አይጋራም።</p>
+            <p><strong>3. የመሳሪያ ማስታወሻ፦</strong> ቅርጫትዎን እና የትዕዛዝ ታሪክዎን በፍጥነት ለማሳየት መረጃው በራስዎ ብራውዘር ላይ ይቀመጣል።</p>
+          </div>` : `
+          <div style="font-size:13px;color:var(--ink-2);line-height:1.65;display:flex;flex-direction:column;gap:10px;">
+            <p><strong>1. Data We Use:</strong> ${store} collects only your name, phone number, delivery location, and optional payment receipt solely to prepare and fulfill your order.</p>
+            <p><strong>2. Data Protection:</strong> We never sell, rent, or share your personal details with third parties for marketing.</p>
+            <p><strong>3. Local Storage:</strong> Your cart, favorites, and recent order IDs are saved on your device for faster checkout and status tracking.</p>
+          </div>`);
+      } else {
+        openModal(t("terms"), isAm ? `
+          <div style="font-size:13px;color:var(--ink-2);line-height:1.65;display:flex;flex-direction:column;gap:10px;">
+            <p><strong>1. የትዕዛዝ ማረጋገጫ፦</strong> ትዕዛዝዎ በቀጥታ እዚሁ ዌብሳይት ላይ ይረጋገጣል። ኢንተርኔት ከሌለ ትዕዛዝ መላክ አይቻልም።</p>
+            <p><strong>2. የዴሊቨሪ ክፍያ፦</strong> ለውጭ ዴሊቨሪ ክፍያ በቴሌብር ወይም CBE ከከፈሉ በኋላ ደረሰኙን ማያያዝ ትዕዛዝዎን በፍጥነት እንዲዘጋጅ ያግዛል።</p>
+            <p><strong>3. ለውጥ ወይም መሰረዝ፦</strong> ትዕዛዝዎ መዘጋጀት ከጀመረ በኋላ ለውጥ ካስፈለገ በቀጥታ በስልክ (${esc(CONFIG.phone)}) ያግኙን።</p>
+          </div>` : `
+          <div style="font-size:13px;color:var(--ink-2);line-height:1.65;display:flex;flex-direction:column;gap:10px;">
+            <p><strong>1. Order Confirmation:</strong> All orders are placed and confirmed directly on this website. An active internet connection is required to submit an order.</p>
+            <p><strong>2. Delivery &amp; Payment:</strong> For outside delivery, attaching your Telebirr or CBE receipt screenshot speeds up verification and dispatch.</p>
+            <p><strong>3. Changes &amp; Support:</strong> Once preparation starts, please call us directly at ${esc(CONFIG.phone)} for any order adjustments.</p>
+          </div>`);
+      }
+    }
+
+    function renderProfile() {
+      const dark = state.theme === "dark";
+      const store = esc(lv(CONFIG.storeName));
+      document.getElementById("profile-root").innerHTML = `
+        <div class="prof-card">
+          <div style="position:relative;z-index:2;padding-right:64px;">
+            <div class="serif" style="font-size:23px;font-weight:700;letter-spacing:-0.015em;">${store}</div>
+            <div style="font-size:12.5px;color:rgba(255,255,255,0.75);margin-top:4px;">${esc(lv(CONFIG.location))}</div>
+            <div style="font-size:12.5px;color:var(--gold-bright);font-weight:700;margin-top:7px;">${esc(CONFIG.phone)}</div>
+          </div>
+          <button type="button" class="owner-hit" onclick="promptOwnerUnlock()" aria-label="Store Options"></button>
+        </div>
+
+        <div class="surface-card">
+          <div style="font-size:13px;font-weight:700;margin-bottom:10px;">${t("language")}</div>
+          <div class="seg" style="margin-bottom:0;">
+            <button type="button" class="seg-btn ${state.lang === "en" ? "active" : ""}" onclick="setLang('en')">English</button>
+            <button type="button" class="seg-btn ${state.lang === "am" ? "active" : ""}" onclick="setLang('am')">አማርኛ</button>
+          </div>
+        </div>
+
+        <div class="list-card">
+          <button type="button" class="list-row" onclick="toggleTheme()">
+            <div>
+              <div style="font-size:14px;font-weight:700;">${t("darkMode")}</div>
+              <div style="font-size:12px;color:var(--ink-3);">${t("darkSub")}</div>
+            </div>
+            <div class="toggle ${dark ? "on" : ""}"><div class="toggle-dot"></div></div>
+          </button>
+          <button type="button" class="list-row" onclick="openWishlistModal()">
+            <div>
+              <div style="font-size:14px;font-weight:700;">${t("favorites")}</div>
+              <div style="font-size:12px;color:var(--ink-3);">${state.wishlist.length} ${t("saved")}</div>
+            </div>
+            <span style="color:var(--brand);font-weight:800;">→</span>
+          </button>
+        </div>
+
+        <div class="surface-card">
+          <div style="font-size:14px;font-weight:700;margin-bottom:6px;">${t("about")}</div>
+          <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin-bottom:8px;">${esc(lv(CONFIG.aboutText))}</p>
+          <div style="font-size:12px;color:var(--ink-3);margin-bottom:14px;">${esc(lv(CONFIG.openHours))}</div>
+          <a href="tel:${esc(CONFIG.phone)}" class="btn-main full">${t("callUs")} • ${esc(CONFIG.phone)}</a>
+        </div>
+
+        <a href="tel:${esc(CONFIG.devPhone || "0990120100")}" class="surface-card" style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;">
+          <div>
+            <div style="font-size:10.5px;font-weight:700;color:var(--ink-3);">${t("devBy")}</div>
+            <div style="font-size:14px;font-weight:800;">${esc(CONFIG.devName || "Abudi Tech PLC")}</div>
+          </div>
+          <span class="chip gold">${esc(CONFIG.devPhone || "0990120100")}</span>
+        </a>
+
+        <footer class="legal-foot">
+          <div class="legal-links">
+            <button type="button" class="legal-btn" onclick="openLegalModal('privacy')">${t("privacy")}</button>
+            <button type="button" class="legal-btn" onclick="openLegalModal('terms')">${t("terms")}</button>
+          </div>
+          <div class="legal-copy">© ${new Date().getFullYear()} ${store}. All rights reserved.</div>
+        </footer>`;
+    }
+
+    // =========================================================================
+    // OWNER ACCESS (10 ATTEMPTS — SUPPORTS FIREBASE AUTH OR ACCESS CODE)
+    // =========================================================================
+    const MAX_ATTEMPTS = 10;
+    const LOCK_MS = 24 * 60 * 60 * 1000;
+    let ownerLoginMode = "pin";
+
+    function getLoginSec() {
+      const sec = Store.get("login_sec", { attempts: 0, lockUntil: 0 });
+      if (sec.lockUntil && Date.now() >= sec.lockUntil) {
+        sec.attempts = 0;
+        sec.lockUntil = 0;
+        Store.set("login_sec", sec, true);
+      }
+      return sec;
+    }
+
+    function fmtRem(ms) {
+      const mins = Math.max(1, Math.ceil(ms / 60000));
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return h > 0 ? `${h}h ${m}m` : `${m}m`;
+    }
+
+    function switchOwnerLoginMode(m) {
+      ownerLoginMode = m;
+      promptOwnerUnlock();
+    }
+
+    function promptOwnerUnlock() {
+      if (state.ownerUnlocked) { openSettingsModal(); return; }
+      initFirebase();
+      const sec = getLoginSec();
+      if (sec.lockUntil && Date.now() < sec.lockUntil) {
+        openModal("Access Locked", `<p style="text-align:center;color:var(--coral);padding:16px 0;font-weight:700;">Try again in ${fmtRem(sec.lockUntil - Date.now())}.</p>`);
+        return;
+      }
+      const left = MAX_ATTEMPTS - (sec.attempts || 0);
+      const useEmail = fbReady && fbAuth && ownerLoginMode === "email";
+
+      openModal("Owner Access", `
+        ${fbReady && fbAuth ? `
+          <div class="seg">
+            <button type="button" class="seg-btn ${useEmail ? "active" : ""}" onclick="switchOwnerLoginMode('email')">Cloud Email</button>
+            <button type="button" class="seg-btn ${!useEmail ? "active" : ""}" onclick="switchOwnerLoginMode('pin')">Access Code</button>
+          </div>` : ""}
+        ${sec.attempts > 0 ? `<div style="font-size:12px;color:var(--coral);font-weight:700;margin-bottom:10px;">${left} attempt(s) remaining.</div>` : ""}
+        ${useEmail ? `
+          <div class="field"><label class="field-lbl">Owner Email</label><input id="owner-email-inp" type="email" class="field-in" placeholder="owner@diwancoffee.com" autocomplete="email" /></div>
+          <div class="field"><label class="field-lbl">Password</label><input id="owner-pass-inp" type="password" class="field-in" placeholder="••••••••" autocomplete="current-password" /></div>
+          <button type="button" class="btn-main full" id="btn-owner-unlock" onclick="verifyOwnerLogin()">Sign In &amp; Unlock</button>
+        ` : `
+          <div class="field"><label class="field-lbl">Access Code</label><input id="owner-pin-inp" type="password" inputmode="numeric" class="field-in" placeholder="Enter code" autocomplete="off" /></div>
+          <button type="button" class="btn-main full" id="btn-owner-unlock" onclick="verifyOwnerLogin()">Unlock</button>
+        `}
+      `);
+    }
+
+    async function verifyOwnerLogin() {
+      const sec = getLoginSec();
+      if (sec.lockUntil && Date.now() < sec.lockUntil) { promptOwnerUnlock(); return; }
+      const useEmail = fbReady && fbAuth && ownerLoginMode === "email";
+
+      if (useEmail) {
+        const email = (document.getElementById("owner-email-inp").value || "").trim();
+        const pass = (document.getElementById("owner-pass-inp").value || "").trim();
+        if (!email || !pass) { showToast("Enter email & password"); return; }
+        const btn = document.getElementById("btn-owner-unlock");
+        if (btn) { btn.disabled = true; btn.textContent = "Signing in..."; }
+        try {
+          await fbAuth.signInWithEmailAndPassword(email, pass);
+          await Store.set("login_sec", { attempts: 0, lockUntil: 0 }, true);
+          state.ownerUnlocked = true;
+          document.getElementById("owner-bar").classList.add("show");
+          closeModal();
+          renderAll();
+          showToast("Owner Mode Unlocked (Cloud)");
+          return;
+        } catch (err) {
+          sec.attempts = (sec.attempts || 0) + 1;
+          if (sec.attempts >= MAX_ATTEMPTS) {
+            sec.lockUntil = Date.now() + LOCK_MS;
+            await Store.set("login_sec", sec, true);
+            showToast("Locked for 24 hours");
+            promptOwnerUnlock();
+            return;
+          }
+          await Store.set("login_sec", sec, true);
+          showToast(`Invalid login (${MAX_ATTEMPTS - sec.attempts} left)`);
+          promptOwnerUnlock();
+          return;
+        }
+      }
+
+      const pin = (document.getElementById("owner-pin-inp").value || "").trim();
+      if (!pin) { showToast("Enter code"); return; }
+
+      if (pin === String(CONFIG.ownerPin)) {
+        await Store.set("login_sec", { attempts: 0, lockUntil: 0 }, true);
+        state.ownerUnlocked = true;
+        document.getElementById("owner-bar").classList.add("show");
+        closeModal();
+        renderAll();
+        showToast("Owner Mode Unlocked");
+      } else {
+        sec.attempts = (sec.attempts || 0) + 1;
+        if (sec.attempts >= MAX_ATTEMPTS) {
+          sec.lockUntil = Date.now() + LOCK_MS;
+          await Store.set("login_sec", sec, true);
+          showToast("Locked for 24 hours");
+          promptOwnerUnlock();
+          return;
+        }
+        await Store.set("login_sec", sec, true);
+        showToast(`Invalid code (${MAX_ATTEMPTS - sec.attempts} left)`);
+        promptOwnerUnlock();
+      }
+    }
+
+    async function lockOwner() {
+      if (fbAuth && fbAuth.currentUser) {
+        try { await fbAuth.signOut(); } catch (e) {}
+      }
+      state.ownerUnlocked = false;
+      document.getElementById("owner-bar").classList.remove("show");
+      renderAll();
+      showToast("Owner Mode Locked");
+    }
+
+    // =========================================================================
+    // CRISP HIGH-DEFINITION PHOTO HANDLER (ZERO BLUR, ZERO DARKENING)
+    // =========================================================================
+    let tempPhoto = "";
+
+    function compressImage(file, maxSide, quality) {
+      return new Promise((resolve, reject) => {
+        if (!file) { reject(new Error("No file")); return; }
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.naturalWidth || 1200;
+            let h = img.naturalHeight || 1200;
+            const limit = maxSide || 1400;
+            if (w > limit || h > limit) {
+              const s = limit / Math.max(w, h);
+              w = Math.max(1, Math.round(w * s));
+              h = Math.max(1, Math.round(h * s));
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, 0, 0, w, h);
+            try {
+              const mime = file.type === "image/png" ? "image/png" : "image/jpeg";
+              resolve(canvas.toDataURL(mime, quality || 0.92));
+            } catch (e) { resolve(ev.target.result); }
+          };
+          img.onerror = () => resolve(ev.target.result);
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error("Read error"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function pickEditorPhoto(input, wrapId, imgId, statusId, maxSide) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const st = document.getElementById(statusId);
+      if (st) st.textContent = "Loading HD photo...";
+      try {
+        const url = await compressImage(file, maxSide || 1400, 0.92);
+        tempPhoto = url;
+        const img = document.getElementById(imgId);
+        const wrap = document.getElementById(wrapId);
+        if (img) img.src = url;
+        if (wrap) wrap.style.display = "flex";
+        if (st) st.textContent = "HD photo ready";
+      } catch (e) {
+        if (st) st.textContent = "Load failed";
+      }
+    }
+
+    function clearEditorPhoto(inputId, wrapId, statusId) {
+      tempPhoto = "";
+      const inp = document.getElementById(inputId);
+      if (inp) inp.value = "";
+      const wrap = document.getElementById(wrapId);
+      if (wrap) wrap.style.display = "none";
+      const st = document.getElementById(statusId);
+      if (st) st.textContent = "";
+    }
+
+    function openBannerEditor(idx) {
+      const isEdit = idx !== null && BANNERS[idx];
+      const b = isEdit ? BANNERS[idx] : {
+        kicker: { en: "", am: "" }, titleMain: { en: "", am: "" }, titleEm: { en: "", am: "" },
+        sub: { en: "", am: "" }, cta: { en: "", am: "" }, catTarget: "all", bgImage: ""
+      };
+      tempPhoto = b.bgImage || "";
+      const catOpts = `<option value="all" ${b.catTarget === "all" ? "selected" : ""}>All Categories</option>` +
+        CATEGORIES.map(c => `<option value="${esc(c.id)}" ${b.catTarget === c.id ? "selected" : ""}>${esc(c.name.en)}</option>`).join("");
+
+      openModal(isEdit ? "Edit Banner" : "Add Banner", `
+        <div class="field">
+          <label class="field-lbl">Banner Photo (100% clear, no dark overlay — leave text blank for pure photo)</label>
+          <input id="be-file" type="file" accept="image/*" style="display:none;" onchange="pickEditorPhoto(this,'be-wrap','be-img','be-st',1600)" />
+          <label for="be-file" class="btn-soft full" style="cursor:pointer;">+ Choose HD Banner Photo</label>
+          <div id="be-st" style="font-size:11.5px;color:var(--brand);margin-top:5px;font-weight:700;"></div>
+          <div id="be-wrap" style="display:${tempPhoto ? "flex" : "none"};align-items:center;gap:10px;margin-top:8px;">
+            <img id="be-img" src="${esc(tempPhoto)}" style="width:104px;height:62px;object-fit:cover;border-radius:10px;" />
+            <button type="button" class="chip danger" onclick="clearEditorPhoto('be-file','be-wrap','be-st')">Remove</button>
+          </div>
+        </div>
+        <div class="field"><label class="field-lbl">Tag (EN — optional)</label><input id="be-ken" class="field-in" value="${esc(b.kicker.en)}" /></div>
+        <div class="field"><label class="field-lbl">Tag (AM — optional)</label><input id="be-kam" class="field-in" value="${esc(b.kicker.am)}" /></div>
+        <div class="field"><label class="field-lbl">Main Title (EN — optional)</label><input id="be-ten" class="field-in" value="${esc(b.titleMain.en)}" /></div>
+        <div class="field"><label class="field-lbl">Main Title (AM — optional)</label><input id="be-tam" class="field-in" value="${esc(b.titleMain.am)}" /></div>
+        <div class="field"><label class="field-lbl">Gold Accent Words (EN — optional)</label><input id="be-een" class="field-in" value="${esc(b.titleEm.en)}" /></div>
+        <div class="field"><label class="field-lbl">Gold Accent Words (AM — optional)</label><input id="be-eam" class="field-in" value="${esc(b.titleEm.am)}" /></div>
+        <div class="field"><label class="field-lbl">Subtitle (EN — optional)</label><input id="be-sen" class="field-in" value="${esc(b.sub.en)}" /></div>
+        <div class="field"><label class="field-lbl">Subtitle (AM — optional)</label><input id="be-sam" class="field-in" value="${esc(b.sub.am)}" /></div>
+        <div class="field"><label class="field-lbl">Button Text (EN — optional)</label><input id="be-cen" class="field-in" value="${esc((b.cta || {}).en || "")}" /></div>
+        <div class="field"><label class="field-lbl">Button Text (AM — optional)</label><input id="be-cam" class="field-in" value="${esc((b.cta || {}).am || "")}" /></div>
+        <div class="field"><label class="field-lbl">Target Category</label><select id="be-cat" class="field-in">${catOpts}</select></div>
+        <button type="button" class="btn-main full" onclick="saveBanner(${isEdit ? idx : -1})">Save Banner</button>
+      `);
+    }
+
+    async function saveBanner(idx) {
+      const obj = {
+        id: idx >= 0 ? BANNERS[idx].id : "b-" + Date.now(),
+        kicker: { en: document.getElementById("be-ken").value.trim(), am: document.getElementById("be-kam").value.trim() },
+        titleMain: { en: document.getElementById("be-ten").value.trim(), am: document.getElementById("be-tam").value.trim() },
+        titleEm: { en: document.getElementById("be-een").value.trim(), am: document.getElementById("be-eam").value.trim() },
+        sub: { en: document.getElementById("be-sen").value.trim(), am: document.getElementById("be-sam").value.trim() },
+        cta: { en: document.getElementById("be-cen").value.trim(), am: document.getElementById("be-cam").value.trim() },
+        catTarget: document.getElementById("be-cat").value || "all",
+        bgImage: tempPhoto || ""
+      };
+      if (idx >= 0) BANNERS[idx] = obj;
+      else { BANNERS.push(obj); state.cIdx = BANNERS.length - 1; }
+      const ok = await Store.set("banners", BANNERS);
+      renderHero();
+      closeModal();
+      showToast(ok ? "Banner saved permanently" : "Storage full — try smaller photo");
+    }
+
+    async function deleteBanner(idx) {
+      if (BANNERS.length <= 1) { showToast("Keep at least 1 banner"); return; }
+      BANNERS.splice(idx, 1);
+      state.cIdx = 0;
+      await Store.set("banners", BANNERS);
+      renderHero();
+      showToast("Banner deleted");
+    }
+
+    function openCatEditor(idx) {
+      const isEdit = idx !== null && CATEGORIES[idx];
+      const c = isEdit ? CATEGORIES[idx] : { id: "", icon: "coffee", name: { en: "", am: "" } };
+      openModal(isEdit ? "Edit Category" : "Add Category", `
+        <div class="field"><label class="field-lbl">Name (EN)</label><input id="ce-en" class="field-in" value="${esc(c.name.en)}" /></div>
+        <div class="field"><label class="field-lbl">Name (AM)</label><input id="ce-am" class="field-in" value="${esc(c.name.am)}" /></div>
+        <div class="field"><label class="field-lbl">Color &amp; Icon Style</label>
+          <select id="ce-icon" class="field-in">
+            ${["crepe", "lokma", "coffee", "juice"].map(ic => `<option value="${ic}" ${c.icon === ic ? "selected" : ""}>${ic}</option>`).join("")}
+          </select>
+        </div>
+        <button type="button" class="btn-main full" onclick="saveCat(${isEdit ? idx : -1})">Save Category</button>
+      `);
+    }
+
+    async function saveCat(idx) {
+      const en = document.getElementById("ce-en").value.trim();
+      if (!en) { showToast("Enter name"); return; }
+      const am = document.getElementById("ce-am").value.trim() || en;
+      const icon = document.getElementById("ce-icon").value;
+      const obj = {
+        id: idx >= 0 ? CATEGORIES[idx].id : en.toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + Date.now().toString().slice(-3),
+        icon,
+        name: { en, am }
+      };
+      if (idx >= 0) CATEGORIES[idx] = obj; else CATEGORIES.push(obj);
+      await Store.set("categories", CATEGORIES);
+      renderCategories();
+      renderProducts();
+      closeModal();
+      showToast("Category saved permanently");
+    }
+
+    async function deleteCat(idx) {
+      CATEGORIES.splice(idx, 1);
+      await Store.set("categories", CATEGORIES);
+      state.cat = "all";
+      renderCategories();
+      renderProducts();
+      showToast("Category deleted");
+    }
+
+    function openProductEditor(id) {
+      const p = id ? PRODUCTS.find(x => x.id === id) : null;
+      tempPhoto = (p && p.image) ? p.image : "";
+      const catOpts = CATEGORIES.map(c => `<option value="${esc(c.id)}" ${p && p.category === c.id ? "selected" : ""}>${esc(c.name.en)}</option>`).join("");
+      openModal(p ? "Edit Item" : "Add Item", `
+        <div class="field">
+          <label class="field-lbl">Product Photo (100% HD, zero blur, zero overlay)</label>
+          <input id="pe-file" type="file" accept="image/*" style="display:none;" onchange="pickEditorPhoto(this,'pe-wrap','pe-img','pe-st',1200)" />
+          <label for="pe-file" class="btn-soft full" style="cursor:pointer;">+ Choose HD Product Photo</label>
+          <div id="pe-st" style="font-size:11.5px;color:var(--brand);margin-top:5px;font-weight:700;"></div>
+          <div id="pe-wrap" style="display:${tempPhoto ? "flex" : "none"};align-items:center;gap:10px;margin-top:8px;">
+            <img id="pe-img" src="${esc(tempPhoto)}" style="width:74px;height:74px;object-fit:cover;border-radius:10px;" />
+            <button type="button" class="chip danger" onclick="clearEditorPhoto('pe-file','pe-wrap','pe-st')">Remove</button>
+          </div>
+        </div>
+        <div class="field"><label class="field-lbl">Name (EN)</label><input id="pe-en" class="field-in" value="${esc(p ? p.name.en : "")}" /></div>
+        <div class="field"><label class="field-lbl">Name (AM)</label><input id="pe-am" class="field-in" value="${esc(p ? p.name.am : "")}" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field"><label class="field-lbl">Price (ETB)</label><input id="pe-price" type="number" class="field-in" value="${p ? p.price : 200}" /></div>
+          <div class="field"><label class="field-lbl">Prep Time (blank to hide)</label><input id="pe-prep" class="field-in" value="${esc(p ? p.prepTime : "10 min")}" placeholder="10 min" /></div>
+        </div>
+        <div class="field"><label class="field-lbl">Category</label><select id="pe-cat" class="field-in">${catOpts}</select></div>
+        <div class="field"><label class="field-lbl">Badge (optional)</label><input id="pe-badge" class="field-in" value="${esc(p ? p.badge : "")}" placeholder="Hot / New / Best" /></div>
+        <div class="field"><label class="field-lbl">Description (EN)</label><textarea id="pe-den" rows="2" class="field-in">${esc(p ? p.desc.en : "")}</textarea></div>
+        <div class="field"><label class="field-lbl">Description (AM)</label><textarea id="pe-dam" rows="2" class="field-in">${esc(p ? p.desc.am : "")}</textarea></div>
+        <button type="button" class="btn-main full" onclick="saveProduct(${p ? p.id : 0})">Save Item</button>
+      `);
+    }
+
+    async function saveProduct(id) {
+      const en = document.getElementById("pe-en").value.trim();
+      if (!en) { showToast("Enter item name"); return; }
+      const am = document.getElementById("pe-am").value.trim() || en;
+      const catId = document.getElementById("pe-cat").value;
+      const catObj = CATEGORIES.find(c => c.id === catId);
+      const obj = {
+        id: id || Date.now(),
+        category: catId,
+        badge: document.getElementById("pe-badge").value.trim(),
+        price: Number(document.getElementById("pe-price").value) || 0,
+        prepTime: document.getElementById("pe-prep").value.trim(),
+        icon: (catObj && catObj.icon) || "coffee",
+        image: tempPhoto || "",
+        name: { en, am },
+        desc: {
+          en: document.getElementById("pe-den").value.trim(),
+          am: document.getElementById("pe-dam").value.trim() || document.getElementById("pe-den").value.trim()
+        }
+      };
+      if (id) PRODUCTS = PRODUCTS.map(x => x.id === id ? obj : x);
+      else PRODUCTS.unshift(obj);
+      const ok = await Store.set("products", PRODUCTS);
+      renderProducts();
+      closeModal();
+      showToast(ok ? "Item saved permanently" : "Storage full — try smaller photo");
+    }
+
+    async function deleteProduct(id) {
+      PRODUCTS = PRODUCTS.filter(x => x.id !== id);
+      await Store.set("products", PRODUCTS);
+      renderProducts();
+      showToast("Item deleted");
+    }
+
+    function getBaseUrl() {
+      const cfg = (CONFIG.siteBaseUrl || "").trim();
+      if (cfg) return cfg.endsWith("/") ? cfg : cfg + "/";
+      if (window.location && /^https?:$/i.test(window.location.protocol)) {
+        return window.location.origin + window.location.pathname;
+      }
+      return "https://abuditech.github.io/DiwanCoffee/";
+    }
+
+    function openQrModal() {
+      const base = getBaseUrl();
+      const count = Math.min(50, Math.max(1, Number(CONFIG.tableCount || 20)));
+      const delUrl = base + "?mode=delivery";
+      const delQr = "https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=" + encodeURIComponent(delUrl);
+
+      let cards = `
+        <div class="qr-card">
+          <strong style="font-size:11.5px;">DELIVERY QR</strong>
+          <img src="${delQr}" alt="Delivery QR" />
+          <span style="font-size:10px;color:#58615C;">Bot 1 • Delivery</span>
+          <button type="button" class="chip brand" onclick="copyVal('${esc(delUrl)}')">Copy</button>
+        </div>`;
+
+      for (let i = 1; i <= count; i++) {
+        const tUrl = base + "?table=" + i;
+        const qrSrc = "https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=" + encodeURIComponent(tUrl);
+        cards += `
+          <div class="qr-card">
+            <strong style="font-size:11.5px;">TABLE #${i}</strong>
+            <img src="${qrSrc}" alt="Table ${i}" loading="lazy" />
+            <span style="font-size:10px;color:#58615C;">Bot 2 • Dine-In</span>
+            <button type="button" class="chip brand" onclick="copyVal('${esc(tUrl)}')">Copy</button>
+          </div>`;
+      }
+
+      openModal("QR Codes (1–" + count + " + Delivery)", `
+        <button type="button" class="btn-main full" style="margin-bottom:10px;" onclick="window.print()">Print QR Stickers</button>
+        <div class="qr-grid">${cards}</div>
+      `);
+    }
+
+    function openOwnerOrdersModal() {
+      if (!state.orders.length) {
+        openModal("Live Orders", `<p style="text-align:center;padding:24px;color:var(--ink-2);">No orders yet.</p>`);
+        return;
+      }
+      openModal("Live Orders", state.orders.map((o, idx) => `
+        <div class="surface-card" style="background:var(--bg);box-shadow:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:800;">
+            <span>${o.id} • ${o.mode === "table" ? ("Table #" + o.table) : "Delivery"}</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="color:var(--brand);">${etb(o.total)}</span>
+              <button type="button" class="chip danger" style="padding:3px 8px;" onclick="deleteOwnerOrder(${idx})">✕</button>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-3);margin:4px 0 10px;">${esc(o.customer)} • ${esc(o.phone)} • ${esc(o.address)}</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;">
+            ${["pending", "preparing", "ready", "delivered"].map(st => `
+              <button type="button" class="btn-soft" style="height:34px;padding:0;font-size:10.5px;${o.status === st ? "background:var(--brand);color:#fff;" : ""}" onclick="setOwnerOrderStatus(${idx}, '${st}')">${st}</button>
+            `).join("")}
+          </div>
+        </div>`).join(""));
+    }
+
+    async function setOwnerOrderStatus(idx, st) {
+      const o = state.orders[idx];
+      if (!o) return;
+      o.status = st;
+      await Store.set("orders", state.orders);
+      updateBadges();
+      openOwnerOrdersModal();
+      showToast("Status: " + st);
+    }
+
+    async function deleteOwnerOrder(idx) {
+      state.orders.splice(idx, 1);
+      await Store.set("orders", state.orders);
+      updateBadges();
+      openOwnerOrdersModal();
+      if (state.tab === "orders") renderOrders();
+      showToast("Order removed");
+    }
+
+    function openSettingsModal() {
+      openModal("Master Settings (Edit All)", `
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:10px 12px;border-radius:14px;background:var(--surface);">
+          <strong style="font-size:12px;">Firebase Cloud Status</strong>
+          <span class="chip ${fbReady ? "brand" : "gold"}">${fbReady ? "Connected ✓" : "Local Mode"}</span>
+        </div>
+
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--brand);margin-bottom:10px;">Brand Identity &amp; Info</div>
+        <div class="field"><label class="field-lbl">Cafe Name (EN)</label><input id="ea-nen" class="field-in" value="${esc(CONFIG.storeName.en)}" /></div>
+        <div class="field"><label class="field-lbl">Cafe Name (AM)</label><input id="ea-nam" class="field-in" value="${esc(CONFIG.storeName.am)}" /></div>
+        <div class="field"><label class="field-lbl">Location (EN)</label><input id="ea-len" class="field-in" value="${esc(CONFIG.location.en)}" /></div>
+        <div class="field"><label class="field-lbl">Location (AM)</label><input id="ea-lam" class="field-in" value="${esc(CONFIG.location.am)}" /></div>
+        <div class="field"><label class="field-lbl">Opening Hours (EN)</label><input id="ea-hen" class="field-in" value="${esc(CONFIG.openHours.en)}" /></div>
+        <div class="field"><label class="field-lbl">Opening Hours (AM)</label><input id="ea-ham" class="field-in" value="${esc(CONFIG.openHours.am)}" /></div>
+        <div class="field"><label class="field-lbl">About Text (EN)</label><textarea id="ea-aen" rows="2" class="field-in">${esc(CONFIG.aboutText.en)}</textarea></div>
+        <div class="field"><label class="field-lbl">About Text (AM)</label><textarea id="ea-aam" rows="2" class="field-in">${esc(CONFIG.aboutText.am)}</textarea></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field"><label class="field-lbl">Cafe Phone</label><input id="ea-phone" class="field-in" value="${esc(CONFIG.phone)}" /></div>
+          <div class="field"><label class="field-lbl">Table Count</label><input id="ea-tcnt" type="number" class="field-in" value="${CONFIG.tableCount || 20}" /></div>
+        </div>
+        <div class="field"><label class="field-lbl">Live Site URL (for QR links)</label><input id="ea-url" class="field-in" value="${esc(CONFIG.siteBaseUrl)}" placeholder="https://abuditech.github.io/DiwanCoffee/" /></div>
+
+        <div class="sec-divider">Theme Colors (Persistent)</div>
+        <div class="color-row">
+          <div class="color-pick-box">
+            <span style="font-size:10.5px;font-weight:700;color:var(--ink-2);">Light Brand</span>
+            <input id="ea-col-light" type="color" value="${esc(CONFIG.brandColor || "#0F3D2E")}" />
+          </div>
+          <div class="color-pick-box">
+            <span style="font-size:10.5px;font-weight:700;color:var(--ink-2);">Dark Accent</span>
+            <input id="ea-col-dark" type="color" value="${esc(CONFIG.darkAccentColor || "#18A568")}" />
+          </div>
+          <div class="color-pick-box">
+            <span style="font-size:10.5px;font-weight:700;color:var(--ink-2);">Highlight</span>
+            <input id="ea-col-gold" type="color" value="${esc(CONFIG.goldColor || "#E6B765")}" />
+          </div>
+        </div>
+
+        <div class="sec-divider">Firebase Realtime Database (Paste JSON Only)</div>
+        <div class="field">
+          <label class="field-lbl">Firebase Config JSON (optional — or paste in FIREBASE_CONFIG in index.html for all users)</label>
+          <textarea id="ea-fb-json" rows="4" class="field-in" placeholder='{"apiKey":"...","databaseURL":"https://...","projectId":"..."}'>${esc(CONFIG.firebaseConfigJson || "")}</textarea>
+        </div>
+        <button type="button" class="btn-soft full" style="margin-bottom:6px;" onclick="pushAllToCloud()">Push All Store Data to Firebase Now</button>
+
+        <div class="sec-divider">Bot 1 — Delivery Orders (Silent API)</div>
+        <div class="field"><label class="field-lbl">Bot 1 Token</label><input id="ea-b2-tok" class="field-in" value="${esc(CONFIG.deliveryBotToken)}" placeholder="123456:ABC..." /></div>
+        <div class="field"><label class="field-lbl">Bot 1 Chat ID</label><input id="ea-b2-cid" class="field-in" value="${esc(CONFIG.deliveryBotChatId)}" placeholder="-100..." /></div>
+
+        <div class="sec-divider">Bot 2 — Table QR Orders (Silent API)</div>
+        <div class="field"><label class="field-lbl">Bot 2 Token</label><input id="ea-b1-tok" class="field-in" value="${esc(CONFIG.tableBotToken)}" placeholder="789012:XYZ..." /></div>
+        <div class="field"><label class="field-lbl">Bot 2 Chat ID</label><input id="ea-b1-cid" class="field-in" value="${esc(CONFIG.tableBotChatId)}" placeholder="-100..." /></div>
+
+        <div class="sec-divider">Delivery, Money &amp; Accounts</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field"><label class="field-lbl">Delivery Fee (ETB)</label><input id="ea-dfee" type="number" class="field-in" value="${CONFIG.deliveryFee}" /></div>
+          <div class="field"><label class="field-lbl">Free Delivery Min (ETB)</label><input id="ea-fmin" type="number" class="field-in" value="${CONFIG.freeDeliveryMin}" /></div>
+        </div>
+        <div class="field"><label class="field-lbl">Account Holder Name</label><input id="ea-acc" class="field-in" value="${esc(CONFIG.accountName)}" /></div>
+        <div class="field"><label class="field-lbl">Telebirr Number</label><input id="ea-tb" class="field-in" value="${esc(CONFIG.telebirrNumber)}" /></div>
+        <div class="field"><label class="field-lbl">CBE Account</label><input id="ea-cbe" class="field-in" value="${esc(CONFIG.cbeAccount)}" /></div>
+
+        <div class="sec-divider">Developer Credit</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field"><label class="field-lbl">Developer Name</label><input id="ea-devn" class="field-in" value="${esc(CONFIG.devName || "Abudi Tech PLC")}" /></div>
+          <div class="field"><label class="field-lbl">Developer Phone</label><input id="ea-devp" class="field-in" value="${esc(CONFIG.devPhone || "0990120100")}" /></div>
+        </div>
+
+        <button type="button" class="btn-main full" style="margin:8px 0 4px;" onclick="saveSettings()">Save All Settings</button>
+
+        <div class="sec-divider">Change Access Code / Cloud Password</div>
+        <div class="field"><label class="field-lbl">Current Code / Password</label><input id="ea-cur-pw" type="password" class="field-in" placeholder="Current code or password" /></div>
+        <div class="field"><label class="field-lbl">New Code / Password (min 4 chars)</label><input id="ea-new-pw" type="password" class="field-in" placeholder="New code or password" /></div>
+        <button type="button" class="btn-soft full" onclick="changeOwnerPin()">Update Credentials</button>
+
+        <div class="sec-divider">Backup, Restore &amp; Export</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <button type="button" class="btn-soft" onclick="exportJson()">Export JSON</button>
+          <button type="button" class="btn-soft" onclick="importJson()">Import JSON</button>
+        </div>
+        <button type="button" class="btn-soft full" style="color:var(--coral);" onclick="resetToDefaults()">Reset All to Default</button>
+      `);
+    }
+
+    async function saveSettings() {
+      CONFIG.storeName = { en: document.getElementById("ea-nen").value.trim() || "Diwan Coffee", am: document.getElementById("ea-nam").value.trim() || "ዲዋን ኮፊ" };
+      CONFIG.location = { en: document.getElementById("ea-len").value.trim(), am: document.getElementById("ea-lam").value.trim() };
+      CONFIG.openHours = { en: document.getElementById("ea-hen").value.trim(), am: document.getElementById("ea-ham").value.trim() };
+      CONFIG.aboutText = { en: document.getElementById("ea-aen").value.trim(), am: document.getElementById("ea-aam").value.trim() };
+      CONFIG.phone = document.getElementById("ea-phone").value.trim() || CONFIG.phone;
+      CONFIG.tableCount = Math.min(50, Math.max(1, Number(document.getElementById("ea-tcnt").value) || 20));
+      CONFIG.siteBaseUrl = document.getElementById("ea-url").value.trim();
+
+      CONFIG.brandColor = document.getElementById("ea-col-light").value || "#0F3D2E";
+      CONFIG.darkAccentColor = document.getElementById("ea-col-dark").value || "#18A568";
+      CONFIG.goldColor = document.getElementById("ea-col-gold").value || "#E6B765";
+      CONFIG.firebaseConfigJson = document.getElementById("ea-fb-json").value.trim();
+
+      CONFIG.tableBotToken = document.getElementById("ea-b1-tok").value.trim();
+      CONFIG.tableBotChatId = document.getElementById("ea-b1-cid").value.trim();
+      CONFIG.deliveryBotToken = document.getElementById("ea-b2-tok").value.trim();
+      CONFIG.deliveryBotChatId = document.getElementById("ea-b2-cid").value.trim();
+
+      CONFIG.deliveryFee = Math.max(0, Number(document.getElementById("ea-dfee").value) || 0);
+      CONFIG.freeDeliveryMin = Math.max(0, Number(document.getElementById("ea-fmin").value) || 0);
+      CONFIG.accountName = document.getElementById("ea-acc").value.trim();
+      CONFIG.telebirrNumber = document.getElementById("ea-tb").value.trim();
+      CONFIG.cbeAccount = document.getElementById("ea-cbe").value.trim();
+      CONFIG.devName = document.getElementById("ea-devn").value.trim() || "Abudi Tech PLC";
+      CONFIG.devPhone = document.getElementById("ea-devp").value.trim() || "0990120100";
+
+      initFirebase();
+      await Store.set("config", CONFIG);
+      renderAll();
+      closeModal();
+      showToast("All settings saved permanently");
+    }
+
+    async function changeOwnerPin() {
+      const cur = (document.getElementById("ea-cur-pw").value || "").trim();
+      const nw = (document.getElementById("ea-new-pw").value || "").trim();
+      if (!cur || !nw) { showToast("Enter current & new code"); return; }
+
+      if (fbReady && fbAuth && fbAuth.currentUser && fbAuth.currentUser.email) {
+        if (nw.length < 6) { showToast("Cloud password min 6 chars"); return; }
+        try {
+          const cred = firebase.auth.EmailAuthProvider.credential(fbAuth.currentUser.email, cur);
+          await fbAuth.currentUser.reauthenticateWithCredential(cred);
+          await fbAuth.currentUser.updatePassword(nw);
+          document.getElementById("ea-cur-pw").value = "";
+          document.getElementById("ea-new-pw").value = "";
+          showToast("Cloud password updated");
+        } catch (err) {
+          showToast("Error: " + (err.message || "Update failed"));
+        }
+        return;
+      }
+
+      if (cur !== String(CONFIG.ownerPin)) { showToast("Current code incorrect"); return; }
+      if (nw.length < 4) { showToast("Min 4 characters"); return; }
+      CONFIG.ownerPin = nw;
+      await Store.set("config", CONFIG);
+      document.getElementById("ea-cur-pw").value = "";
+      document.getElementById("ea-new-pw").value = "";
+      showToast("Access code updated permanently");
+    }
+
+    function exportJson() {
+      copyVal(JSON.stringify({ config: CONFIG, banners: BANNERS, categories: CATEGORIES, products: PRODUCTS }, null, 2));
+      showToast("Store JSON copied");
+    }
+
+    async function importJson() {
+      const raw = prompt("Paste exported JSON:");
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed.config) { CONFIG = mergeConfig(parsed.config); await Store.set("config", CONFIG); }
+        if (Array.isArray(parsed.banners)) { BANNERS = parsed.banners; await Store.set("banners", BANNERS); }
+        if (Array.isArray(parsed.categories)) { CATEGORIES = parsed.categories; await Store.set("categories", CATEGORIES); }
+        if (Array.isArray(parsed.products)) { PRODUCTS = parsed.products; await Store.set("products", PRODUCTS); }
+        renderAll();
+        closeModal();
+        showToast("Data imported & saved");
+      } catch (e) {
+        showToast("Invalid JSON");
+      }
+    }
+
+    async function resetToDefaults() {
+      if (!confirm("Reset all settings, banners, categories, and products to defaults?")) return;
+      await Store.clearAll();
+      CONFIG = mergeConfig(null);
+      BANNERS = JSON.parse(JSON.stringify(DEFAULT_BANNERS));
+      CATEGORIES = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+      PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      state.orders = [];
+      state.cart = [];
+      state.wishlist = [];
+      renderAll();
+      closeModal();
+      showToast("Reset complete");
+    }
+
+    function openModal(title, html) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = html;
+      document.getElementById("app-modal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      document.getElementById("app-modal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function renderAll() {
+      applyTheme();
+      updateTexts();
+      updateBadges();
+      renderHero();
+      renderCategories();
+      renderProducts();
+      if (state.tab === "cart") renderCart();
+      if (state.tab === "orders") renderOrders();
+      if (state.tab === "profile") renderProfile();
+    }
+
+    renderAll();
+    startAutoShuffle();
+    window.addEventListener("load", () => initFirebase());
+    Store.hydrateAll().then(changed => {
+      if (changed) {
+        CONFIG = mergeConfig(Store.get("config", null));
+        BANNERS = Store.get("banners", DEFAULT_BANNERS);
+        CATEGORIES = Store.get("categories", DEFAULT_CATEGORIES);
+        PRODUCTS = Store.get("products", DEFAULT_PRODUCTS);
+        state.lang = Store.get("lang", state.lang);
+        state.theme = Store.get("theme", state.theme);
+        state.cart = Store.get("cart", state.cart);
+        state.wishlist = Store.get("wish", state.wishlist);
+        state.orders = Store.get("orders", state.orders);
+        renderAll();
+      }
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
